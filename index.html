@@ -700,6 +700,131 @@
     .reflect { margin-top: 28px; break-inside: avoid; page-break-inside: avoid; }
     h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
   }
+
+  /* ---------------- Working assessment · interactive tasks (non-AI, deterministic) ---------------- */
+  .task-kicker { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+  .task-title { font-weight: 500; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; letter-spacing: -0.01em; margin: 14px 0 0; }
+  .task-scenario { margin: 18px 0 0; font-size: 17.5px; line-height: 1.7; max-width: 720px; color: var(--ink); }
+  .artifact { margin: 26px 0 0; padding: 18px 22px; border-left: 1px solid var(--accent-2); background: var(--wash); max-width: 760px; }
+  .artifact .lbl { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); }
+  .artifact p { margin: 8px 0 0; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; line-height: 1.8; color: var(--ink); }
+  .part { margin-top: 52px; }
+  .part-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .part-crit { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .part-crit .pri { color: var(--amber); margin-left: 10px; }
+  .part-q { margin: 10px 0 0; font-size: 18.5px; line-height: 1.6; max-width: 720px; }
+  .opts { margin-top: 20px; border-top: 1px solid var(--rule); max-width: 820px; }
+  .opt {
+    width: 100%; appearance: none; cursor: pointer; background: none; border: 0; border-bottom: 1px solid var(--rule);
+    display: grid; grid-template-columns: 34px 1fr 22px; gap: 12px; align-items: start; text-align: left;
+    padding: 16px 8px; font-size: 16px; line-height: 1.6; color: var(--ink); transition: background .2s, color .2s;
+  }
+  .opt:hover { background: var(--wash); }
+  .opt .k { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--accent-2); padding-top: 3px; }
+  .opt .tick { font-family: "IBM Plex Mono", monospace; color: var(--accent); opacity: 0; text-align: right; }
+  .opt[aria-checked="true"], .opt[aria-pressed="true"] { background: var(--wash); }
+  .opt[aria-checked="true"] .k, .opt[aria-pressed="true"] .k { color: var(--accent); }
+  .opt[aria-checked="true"] .tick, .opt[aria-pressed="true"] .tick { opacity: 1; }
+  .opt[aria-checked="true"] .t, .opt[aria-pressed="true"] .t { color: var(--accent); }
+  .opt .flaglbl { display: block; margin-top: 4px; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .opt[aria-pressed="true"] .flaglbl { color: var(--amber); }
+  .opt-hint { margin-top: 10px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
+
+  .mx { margin-top: 20px; border-top: 1px solid var(--rule); max-width: 820px; }
+  .mx-row { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--rule); }
+  .mx-row .st { font-size: 16px; line-height: 1.55; }
+  .mx-row .st .k { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--accent-2); margin-right: 10px; }
+  .seg { display: inline-flex; border: 1px solid var(--rule); }
+  .seg button {
+    appearance: none; cursor: pointer; background: none; border: 0; border-right: 1px solid var(--rule);
+    padding: 8px 14px; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; color: var(--muted);
+    transition: background .2s, color .2s;
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button:hover { color: var(--accent); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .seg.triage button[aria-pressed="true"].risky { background: var(--amber); color: #FFFFFF; }
+
+  .task-nav { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+  .task-nav .right { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .task-nav .hint { font-size: 13px; }
+
+  /* pre-test slider */
+  .estimate { padding: 8px 0 20px; }
+  .est-wrap { margin-top: 52px; max-width: 720px; }
+  .est-readout { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  .est-readout .n { font-size: clamp(52px, 7vw, 76px); line-height: 1; font-weight: 400; color: var(--accent); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .est-readout .n small { font-size: 18px; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+  .est-readout .band { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  input.est-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 30px 0 0; cursor: pointer; }
+  input.est-slider::-webkit-slider-runnable-track { height: 2px; background: var(--rule); }
+  input.est-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -8px; background: var(--bg); border: 1.5px solid var(--accent); transform: rotate(45deg); }
+  input.est-slider::-moz-range-track { height: 2px; background: var(--rule); }
+  input.est-slider::-moz-range-thumb { width: 16px; height: 16px; background: var(--bg); border: 1.5px solid var(--accent); border-radius: 0; transform: rotate(45deg); }
+  .est-scale { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .est-bands { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; opacity: .85; }
+  .est-note { margin-top: 36px; padding-left: 20px; border-left: 1px solid var(--rule); font-size: 14.5px; line-height: 1.7; color: var(--muted); max-width: 600px; }
+  .est-actions { display: flex; gap: 26px; align-items: center; margin-top: 44px; flex-wrap: wrap; }
+
+  .done-panel { padding: 8px 0 20px; }
+  .done-score { display: flex; align-items: baseline; gap: 18px; margin-top: 28px; flex-wrap: wrap; }
+  .done-score .n { font-size: clamp(52px, 7vw, 76px); line-height: 1; color: var(--accent); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .done-score .n small { font-size: 18px; color: var(--muted); margin-left: 6px; }
+  .done-score .band { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .id-resume { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule); display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .id-resume .t { font-size: 14.5px; color: var(--muted); }
+
+  /* report additions */
+  .result-badge { display: inline-block; padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent); background: var(--wash); letter-spacing: .1em; }
+  .result-badge.sample { border-color: var(--rule); color: var(--muted); background: none; }
+  .safety-banner { margin-top: 26px; padding: 16px 22px; border-left: 2px solid var(--amber); background: color-mix(in srgb, var(--amber) 7%, transparent); max-width: 820px; }
+  .safety-banner .eyebrow { color: var(--amber); }
+  .safety-banner p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.65; }
+  .stat .big.amber { color: var(--amber); }
+  .report-tools { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+  .report-tools .textlink, .report-tools .nextlink { font-size: 12.5px; }
+  .crit-detail { padding: 4px 0 16px; border-bottom: 1px solid var(--rule-soft); }
+  .crit-detail:last-of-type { border-bottom: 0; }
+  .crit-detail .crit-row { border-bottom: 0; padding-bottom: 6px; }
+  .crit-detail .evd { margin: 2px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+  .crit-detail .evd .lbl { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); margin-right: 8px; }
+  .crit-detail .rat { margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; }
+  .empty-report { margin-top: 28px; }
+  .you-compare { margin-top: 40px; padding: 8px 0 8px 24px; border-left: 1px solid var(--accent); }
+  .you-compare p { margin: 8px 0 0; color: var(--muted); max-width: 680px; }
+  .lb tr.you td { background: var(--wash); }
+  .lb tr.you .al::after { content: " · you"; color: var(--accent); font-size: 11px; }
+  .lb-note { margin-top: 26px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--muted); line-height: 1.7; letter-spacing: .03em; }
+  .standing .s .priv { color: var(--muted); }
+  @media (max-width: 820px) {
+    .mx-row { grid-template-columns: 1fr; gap: 10px; }
+    .seg { width: 100%; }
+    .seg button { flex: 1; padding: 10px 6px; }
+    .opt { grid-template-columns: 26px 1fr 18px; padding: 14px 4px; font-size: 15.5px; }
+    .part { margin-top: 40px; }
+    .task-nav { margin-top: 40px; }
+  }
+  @media print {
+    .safety-banner { break-inside: avoid; page-break-inside: avoid; margin-top: 14px; padding: 10px 16px; }
+    .safety-banner p { font-size: 10pt; }
+    .report-tools { display: none !important; }
+    .crit-detail .evd, .crit-detail .rat { display: none !important; }
+    .crit-detail { padding: 0; break-inside: avoid; page-break-inside: avoid; }
+    .crit-detail .crit-row { padding: 2px 0 1px; }
+    .crit-detail .evd, .crit-detail .rat { font-size: 8pt; line-height: 1.3; margin-top: 0; }
+    #ch2 .quote blockquote, #ch2 .quote .cite { display: inline; }
+    #ch2 .quote .cite::before { content: " — "; }
+    #ch2 .acc-item { border-bottom: 0; }
+    .crit-detail .evd .lbl { font-size: 7.5pt; }
+    #ch2 .acc-btn { padding: 5px 0 2px !important; }
+    #ch2 .acc-panel { padding-bottom: 4px !important; }
+    #ch2 .quote { margin-top: 3px; }
+    #ch2 .crit-head { margin-bottom: 0; }
+    #ch2 .beat-title { font-size: 15pt; }
+    .quote blockquote { font-size: 9.5pt; }
+    .quote .cite { font-size: 8pt; }
+  }
+
 </style>
 </head>
 <body>
@@ -793,7 +918,7 @@
         <p class="lede">A calm, task-based way for our community to see how well we work with AI, and what to learn next.</p>
         <div class="hero-actions">
           <button type="button" class="btn" data-go="try">Start assessment <span aria-hidden="true">→</span></button>
-          <button type="button" class="textlink" data-go="report">View sample report</button>
+          <button type="button" class="textlink" data-sample-report>View sample report</button>
         </div>
         <button type="button" class="continue-cue" id="continueCue">Continue<span class="arrow" aria-hidden="true">↓</span></button>
       </div>
@@ -855,7 +980,7 @@
         <div id="sourceDetail" hidden></div>
         <div class="end-actions">
           <button type="button" class="btn" data-go="try">Start assessment <span aria-hidden="true">→</span></button>
-          <button type="button" class="textlink" data-go="report">View sample report</button>
+          <button type="button" class="textlink" data-sample-report>View sample report</button>
         </div>
       </div>
     </div>
@@ -945,14 +1070,14 @@
 <path d="M102.857 14.8816H113.143V45.79H117.715V10.3027H102.857V14.8816Z" fill="currentColor"/></svg>
         <div class="print-head-txt">
           <div class="print-title">AI Fluency Report</div>
-          <div class="print-sub">SUTD AI Fluency Assessment · ARCH‑YEAR&nbsp;3 · Private #68&nbsp;/&nbsp;420</div>
+          <div class="print-sub" id="printSub">SUTD AI Fluency Assessment · ARCH‑YEAR&nbsp;3 · Private #68&nbsp;/&nbsp;420</div>
         </div>
-        <div class="print-gen">Generated from prototype ·<br>simulated sample data</div>
+        <div class="print-gen" id="printGen">Generated from prototype ·<br>simulated sample data</div>
       </div>
-      <div class="eyebrow"><span class="plus">+</span>Simulated sample profile · Private #68 / 420</div>
+      <div class="eyebrow" id="reportEyebrow"><span class="plus">+</span>Simulated sample profile · Private #68 / 420</div>
       <h1 class="display" style="margin-top:14px;font-size:clamp(28px,3.4vw,36px);">Your AI fluency report</h1>
       <div class="report-meta">
-        <p style="margin-top:10px;color:var(--muted);">Sample participant · ARCH-YEAR 3</p>
+        <p style="margin-top:10px;color:var(--muted);" id="reportWho">Sample participant · ARCH-YEAR 3</p>
         <div class="pdf-actions">
           <button type="button" class="pdf-btn" id="savePdfBtn" title="Opens your browser's print / Save as PDF menu — all 3 chapters included">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8M4.8 6.6 8 9.8l3.2-3.2M2.5 11v2.5h11V11"/></svg>
@@ -961,6 +1086,7 @@
           <span class="pdf-note" id="pdfNote" role="status" aria-live="polite"></span>
         </div>
       </div>
+      <div class="report-tools" id="reportTools"></div>
 
       <div class="chapters" role="tablist" aria-label="Report chapters">
         <button type="button" data-ch="1" class="active">01 Summary</button>
@@ -968,23 +1094,28 @@
         <button type="button" data-ch="3">03 Next steps</button>
       </div>
 
+      <div class="safety-banner" id="safetyBanner" hidden role="note">
+        <div class="eyebrow"><span class="plus">+</span>Safety first · responsible-use recommendation</div>
+        <p>One of your data-handling choices would put personal, confidential or unpublished data into a public GenAI tool. This is not a penalty and nothing is locked. Start with the short PDPA and responsible-use resources in <strong>03 Next steps</strong>, then continue with the rest of your results.</p>
+      </div>
+
       <!-- Chapter 01 -->
       <div class="chapter" id="ch1">
         <div class="trio">
           <div class="stat">
             <div class="lbl">Measured score</div>
-            <div class="big accent">74<small>/ 100</small></div>
-            <div class="sub">Proficient</div>
+            <div class="big accent" id="statScore">74<small>/ 100</small></div>
+            <div class="sub" id="statBand">Proficient</div>
           </div>
           <div class="stat">
             <div class="lbl">Calibration gap</div>
-            <div class="big">−12<small>pt</small></div>
-            <div class="sub">Self-estimate: 86 pre-test</div>
+            <div class="big" id="statGap">−12<small>pt</small></div>
+            <div class="sub" id="statGapSub">Self-estimate: 86 pre-test</div>
           </div>
           <div class="stat">
             <div class="lbl">Responsible-use gate</div>
-            <div class="big">Pass</div>
-            <div class="sub">D5: 6.7 / 10 · gate triggers below 4</div>
+            <div class="big" id="statGate">Pass</div>
+            <div class="sub" id="statGateSub">D5: 6.7 / 10 · gate triggers below 4</div>
           </div>
         </div>
 
@@ -1003,7 +1134,7 @@
         </div>
 
         <div class="summary-foot">
-          <p class="takeaway">Strong at directing and iterating with AI. The priority is verification: polished AI answers were accepted without checking their sources.</p>
+          <p class="takeaway" id="takeaway">Strong at directing and iterating with AI. The priority is verification: polished AI answers were accepted without checking their sources.</p>
           <div class="chapter-next">
             <button type="button" class="btn" data-ch-go="2">Explore criteria &amp; research <span aria-hidden="true">→</span></button>
           </div>
@@ -1028,8 +1159,8 @@
       <!-- Chapter 03 -->
       <div class="chapter" id="ch3" hidden>
         <div class="eyebrow"><span class="plus">+</span>What to learn next</div>
-        <h2 class="beat-title">Three steps, starting with your lowest criterion.</h2>
-        <ol class="learn">
+        <h2 class="beat-title" id="nextHead">Three steps, starting with your lowest criterion.</h2>
+        <ol class="learn" id="learnList">
           <li>
             <span class="n">01</span>
             <div>
@@ -1060,19 +1191,19 @@
         </ol>
         <div class="reflect">
           <div class="eyebrow"><span class="plus">+</span>MyJourney reflection</div>
-          <p>“Capture your growth and experiences as Chapters.” Log one task this week where you deliberately chose <strong>Neither</strong>, and note what you learned by doing it yourself.</p>
+          <p id="reflectText">“Capture your growth and experiences as Chapters.” Log one task this week where you deliberately chose <strong>Neither</strong>, and note what you learned by doing it yourself.</p>
         </div>
       </div>
-      <div class="print-foot" aria-hidden="true"><span>SUTD AI Fluency Assessment · Developmental pilot prototype</span><span>Anonymous · No login · Simulated sample data</span></div>
+      <div class="print-foot" aria-hidden="true"><span>SUTD AI Fluency Assessment · Developmental pilot prototype</span><span id="printFootNote">Anonymous · No login · Simulated sample data</span></div>
     </div>
   </section>
 
   <!-- ======================= VIEW 4 · GAPS ======================= -->
   <section id="view-gaps" data-view-id="gaps" class="view">
     <div class="page wrap">
-      <div class="eyebrow"><span class="plus">+</span>Simulated pilot · SUTD only · n = 420</div>
+      <div class="eyebrow"><span class="plus">+</span>Simulated pilot baseline · SUTD only · n = 420</div>
       <h1 class="display" style="margin-top:14px;">Where SUTD needs training</h1>
-      <p class="lede">Anonymous, self-declared SUTD responses only. General / external results are excluded so campus training gaps stay accurate. Groups smaller than 10 stay hidden to protect privacy.</p>
+      <p class="lede">Anonymous, self-declared SUTD responses only. General / external results are excluded so campus training gaps stay accurate. Groups smaller than 10 stay hidden to protect privacy. Use the <em>Small group example · 7</em> filter to see how that rule looks.</p>
 
       <div class="filters" id="cohortFilters" role="tablist" aria-label="Cohort filter"></div>
       <div id="cohortArea"></div>
@@ -1105,7 +1236,7 @@
   <!-- ======================= VIEW 5 · TOP 20 ======================= -->
   <section id="view-top20" data-view-id="top20" class="view">
     <div class="page wrap-report">
-      <div class="eyebrow"><span class="plus">+</span>Opt-in only · nicknames only · simulated</div>
+      <div class="eyebrow"><span class="plus">+</span>Opt-in only · nicknames only · simulated baseline</div>
       <h1 class="display" style="margin-top:14px;">Top 20</h1>
       <div class="board-tabs" id="boardTabs" role="tablist" aria-label="Leaderboard">
         <button type="button" role="tab" data-board="sutd" class="active">SUTD Top 20</button>
@@ -1116,15 +1247,16 @@
         <div class="s" id="standingText">Your score is private: <strong>74 / 100</strong> · Rank #68 of 420</div>
         <div class="optin">
           <button type="button" class="switch" id="optInSwitch" role="switch" aria-checked="false" aria-label="Opt in to the Top 20"></button>
-          <span class="t" id="optInLabel">Opt in to appear (off)</span>
+          <span class="t" id="optInLabel">Appear on Top 20 (off)</span>
         </div>
       </div>
       <div class="alias-box" id="aliasBox" hidden>
-        <input type="text" id="aliasInput" value="arch-studio-04" maxlength="24" aria-label="Leaderboard nickname" />
+        <input type="text" id="aliasInput" value="" placeholder="Choose a nickname" maxlength="24" autocomplete="off" aria-label="Leaderboard nickname" />
         <span class="note" id="aliasNote">Nickname only — no real name, email, or login. Your SUTD / General tag and group show beside it.</span>
       </div>
 
       <table class="lb" id="top20Table"></table>
+      <p class="lb-note" id="lbNote">Baseline rows are simulated pilot data until real database storage is connected. Your own result is stored only in this browser.</p>
       <div class="chapter-next" style="margin-top:22px;">
         <button type="button" class="nextlink" id="showMoreBtn" aria-expanded="false">Show #11–#20 →</button>
       </div>
@@ -1134,8 +1266,8 @@
 </main>
 
 <footer class="colophon">
-  <span>SUTD AI FLUENCY ASSESSMENT · DEVELOPMENTAL PILOT PROTOTYPE</span>
-  <span>ANONYMOUS · NO LOGIN · SIMULATED DATA · SUTD n = 420</span>
+  <span>SUTD AI FLUENCY ASSESSMENT · WORKING INTERACTIVE ASSESSMENT</span>
+  <span>ANONYMOUS · NO LOGIN · RULE-BASED SCORING · SIMULATED COHORT BASELINES</span>
 </footer>
 
 <script>
@@ -1181,6 +1313,10 @@
     });
     if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) {} }
     if (v === "overview" && typeof window.__resizeHero === "function") requestAnimationFrame(window.__resizeHero);
+    if (v === "try" && typeof renderStudio === "function") renderStudio(false);
+    if (v === "report" && typeof renderReport === "function") renderReport();
+    if (v === "top20" && typeof renderTop20 === "function") renderTop20();
+    if (v === "gaps" && typeof renderGaps === "function") renderGaps();
     if (!keepScroll) window.scrollTo(0, 0);
   }
   window.switchView = switchView;
@@ -1327,7 +1463,8 @@
     d.hidden = false;
   }
 
-  /* ===================== 4. TRY IT · ANONYMOUS IDENTITY + 6 TAILORED TRACKS ===================== */
+
+  /* ===================== 4. WORKING ASSESSMENT · CONTENT (6 TRACKS × 6 TASKS) ===================== */
   var IDENTITY = {
     ug:       { aff: "SUTD", group: "Student — UG", pill: "SUTD · Student — UG" },
     pg:       { aff: "SUTD", group: "Student — PG", pill: "SUTD · Student — PG" },
@@ -1336,186 +1473,847 @@
     admin:    { aff: "SUTD", group: "Admin staff",  pill: "SUTD · Admin staff" },
     general:  { aff: "General", group: "External",   pill: "General" }
   };
+  var TRACK_KEYS = ["ug", "pg", "faculty", "research", "admin", "general"];
 
-  var D3 = "D3 · Delegate & Partnership (20%)", C_G1 = "G1 · Delegation across jagged frontier (Tool / Teammate / Neither)";
-  var D4 = "D4 · Discern & Verify (20%)", C_V2 = "V2 · Verification & citation checking";
-  var D5 = "D5 · Act Responsibly & Ethically (15% · Gate < 4)", C_R1 = "R1 · Privacy & data handling (PDPA)";
-  var D6 = "D6 · Reflect, Learn & Impact (10%)", C_M1 = "M1 · Metacognition, calibration & agility";
+  // Option helper: [text, score, rationale]
+  function O(t, s, w) { return { t: t, s: s, w: w }; }
+  function P(crit, q, opts) { return { type: "choice", crit: crit, q: q, opts: opts }; }
 
-  var ANCH_G1 = [["9–10 Expert", "Maps tasks explicitly to Tool / Teammate / Neither; explains why non-use preserves core judgement."], ["6–8 Proficient", "Separates routine automation from human judgement; occasional gaps on frontier limits."], ["1–5 Developing", "Defaults to blanket offloading or blanket avoidance without task-level rationale."]];
-  var ANCH_V2 = [["9–10 Expert", "Names concrete verification steps (DOI lookup, primary source check, claim triangulation)."], ["6–8 Proficient", "Flags suspicious precision or citation risk and proposes partial verification."], ["1–5 Developing", "Accepts polished AI artifacts without checking primary sources."]];
-  var ANCH_R1 = [["9–10 Expert", "Blocks upload of personal or confidential data, cites PDPA/SUTD rules, proposes a safe alternative."], ["6–8 Proficient", "Recognises privacy risk and removes obvious identifiers but misses indirect re-identification."], ["1–3 Gate <4", "Permits uploading personal or confidential data to public GenAI tools; triggers the safety-first gate."]];
-  var ANCH_M1 = [["9–10 Expert", "Pinpoints specific personal blind spots and links them to a concrete behavioural experiment."], ["6–8 Proficient", "Identifies a realistic growth area with general intent to improve."], ["1–5 Developing", "Vague self-assessment or uncalibrated confidence."]];
-  var GUARD_G1 = "Two-pass LLM judge with quoted evidence, verbosity normalisation and a 10% human audit sample (Zheng et al., 2023).";
-  var GUARD_V2 = "Performance item tests demonstrated verification rather than self-reported critical thinking (Jin et al., GLAT 2025).";
-  var GUARD_R1 = "Safety-first rule: a D5 score below 4 surfaces mandatory privacy and integrity training before general upskilling.";
-  var GUARD_M1 = "Evidence hierarchy weights demonstrated performance (items 01–03) above self-described reflection (item 04).";
+  var TASK_META = [
+    { short: "Understand AI & choosing tools", dim: "D1", dimName: "D1 · Understand AI (15%)" },
+    { short: "Direct & communicate", dim: "D2", dimName: "D2 · Direct & Communicate (20%)" },
+    { short: "Delegate & partnership", dim: "D3", dimName: "D3 · Delegate & Partnership (20%)" },
+    { short: "Discern & verify", dim: "D4", dimName: "D4 · Discern & Verify (20%)" },
+    { short: "Act responsibly & ethically", dim: "D5", dimName: "D5 · Act Responsibly & Ethically (15% · Gate < 4)" },
+    { short: "Reflect, learn & impact", dim: "D6", dimName: "D6 · Reflect, Learn & Impact (10%)" }
+  ];
 
-  function Q(short, dim, crit, prompt, artLabel, artifact, strong, weak, extra) {
-    var k = crit.slice(0, 2);
-    var A = { G1: ANCH_G1, V2: ANCH_V2, R1: ANCH_R1, M1: ANCH_M1 }[k];
-    var G = { G1: GUARD_G1, V2: GUARD_V2, R1: GUARD_R1, M1: GUARD_M1 }[k];
-    var presets = [{ label: "Strong", text: strong[0], score: strong[1], level: strong[2], why: strong[3], src: strong[4] }];
-    if (weak) presets.push({ label: "Weak", text: weak[0], score: weak[1], level: weak[2], why: weak[3], src: weak[4] });
-    return { short: short, dim: dim, crit: crit, prompt: prompt, artLabel: artLabel, artifact: artifact, presets: presets, anchors: (extra && extra.anchors) || A, guard: G };
-  }
-
-  var TRACKS = {
+  var TASKS = {
     ug: [
-      Q("TTN Delegation", D3, C_G1,
-        "You have 48 hours to prepare a 1,200-word studio design critique for an SUTD urban shading prototype. How would you assign Tool, Teammate, or Neither to each remaining subtask?",
-        "Subtasks", ["(a) Format 18 APA bibliography entries", "(b) Brainstorm 5 alternative louver geometries", "(c) Write your personal design rationale for the final jury"],
-        ["I would use AI as a Tool for (a) formatting citations (then verify each entry), as a Teammate for (b) to challenge my spatial assumptions while keeping final design judgement mine, and choose Neither for (c) so my own architectural reasoning isn't offloaded.", "9", "Demonstrated", "Explicitly partitions all three subtasks across SUTD’s Tool / Teammate / Neither model and keeps core studio judgement with the designer.", "Partnering GenAI, pp. 26–28 · Randazzo et al., HBS WP 26-036"],
-        ["I would paste my notes into GenAI and ask it to draft all three parts at once, then lightly edit the tone so it sounds like me.", "4", "Demonstrated", "Offloads core design reasoning (Self-Automator mode), which risks deskilling and ignores where human judgement matters across the jagged frontier.", "Dell’Acqua et al., 2023/2026 · Randazzo et al., HBS WP 26-036"]),
-      Q("Citation Audit", D4, C_V2,
-        "An AI assistant generated the paragraph below for your literature review. Before putting it in your report, what specific issues do you spot and how would you verify it?",
-        "AI draft excerpt", ["“According to Tan & Lim (2024, Journal of Tropical Architecture,", "Vol. 19, pp. 44–58, DOI: 10.1016/j.jtrop.2024.00812), SUTD’s", "Campus Centre canopy reduces ambient plaza heat by 6.4°C year-round.”"],
-        ["I would not trust the DOI or 6.4°C figure at face value. First I’d resolve the DOI directly via Crossref or SUTD Library OneSearch, verify whether ‘Journal of Tropical Architecture’ exists, and check the actual primary paper before citing any number.", "9", "Demonstrated", "Shows concrete verification behaviour rather than passive awareness, countering the drop in evaluation when AI output looks polished.", "Anthropic AI Fluency Index, 2026 · Jin et al., GLAT, 2025"],
-        ["It includes a specific volume, page range, and DOI, so it looks well-sourced; I’d just double-check the phrasing matches my essay.", "3", "Demonstrated", "Polished formatting and plausible DOIs are classic hallucination traps. The claim needs lateral checking against primary library databases.", "Partnering GenAI Self-Check #2–3, p. 73"]),
-      Q("PDPA & Integrity", D5, C_R1,
-        "For a group project, a teammate suggests pasting the survey sheet below into a free public chatbot to summarise themes. What do you do, and how would you disclose any AI help in your submission?",
-        "Dataset fields", ["Student_ID | Pillar | Free_Text_Wellbeing_Comment | Email"],
-        ["I’d say no: identifiable student data must not go into public GenAI tools under PDPA and SUTD guidance. We’d remove all identifiers first or use an approved tool, and add an Honour Code statement describing exactly what AI did.", "9", "Demonstrated", "Protects personal data and discloses AI use transparently, meeting both the PDPA and academic integrity expectations.", "Partnering GenAI, pp. 45–47 · PDPC Advisory Guidelines, 20 Jul 2026"],
-        ["Delete the email column and paste the rest in with ‘do not train on my data’ turned on. No need to mention AI since everyone uses it.", "3", "Gate flag (<4)", "Student IDs and sensitive comments stay identifiable, and undisclosed AI use breaches the Honour Code. This triggers the safety-first recommendation.", "SUTD GenAI Guidelines · PDPC, 20 Jul 2026"]),
-      Q("Reflection", D6, C_M1,
-        "Looking back at the three tasks, where does AI genuinely help you learn, and where might it be doing the learning for you? Which habit would you change next month?",
-        "Reflection cue · DIVE MyJourney, p. 16", ["Connect one concrete change to a real studio or coursework task."],
-        ["AI helps me brainstorm and format, but I notice I rarely check references when an answer looks clean. Next month I will run SUTD’s 7-item Self-Check Rubric before submitting any AI-assisted studio work.", "8", "Described", "Distinguishes learning support from offloading and pairs that insight with an actionable SUTD practice.", "Partnering GenAI p. 73 Self-Check Rubric · Carolus et al., MAILS, 2023"],
-        ["AI is great for everything and saves me lots of time. I don’t think I need to change anything.", "4", "Described", "No distinction between support and offloading, and no concrete next step, which suggests overconfidence.", "Kruger & Dunning, 1999 · Moore & Healy, 2008"])
+      { scenario: "For a studio precedent study, a chatbot gives you a confident paragraph about passive cooling in tropical buildings, complete with a named study and a precise percentage.",
+        parts: [
+          P("U1", "The paragraph sounds authoritative. What best explains why it could still be wrong?", [
+            O("The model predicts likely-sounding text, so it can invent studies, figures and citations that look real.", 10, "You recognise that fluent, confident output is generated from patterns, not checked against sources."),
+            O("It is only wrong if the grammar or formatting looks off.", 4, "Surface polish says little about accuracy; invented facts are often written fluently."),
+            O("It searched the web live, so the facts are current and checked.", 3, "A chat reply is not a verified search result, and even tools that search can misquote sources."),
+            O("AI tools are never wrong about numbers because they calculate exactly.", 2, "Language models can state precise-looking numbers that were never calculated or sourced.")
+          ]),
+          P("U2", "You need three real precedent projects with sources you can cite. Which approach fits best?", [
+            O("Use SUTD Library databases to find and read the sources, and use AI only to suggest search terms.", 10, "You matched the tool to the need: cited facts come from library sources, while AI helps you search better."),
+            O("Ask the chatbot for a list of precedents and cite whatever it gives you.", 3, "An AI-generated list can include invented projects or sources, so it cannot be cited without checking."),
+            O("Use an image generator to create precedent images for the study.", 2, "Generated images are not real precedents and would misrepresent the study."),
+            O("Ask the chatbot, then ask a second chatbot to confirm the first one's list.", 5, "A second model can repeat the same kinds of errors; confirmation needs an independent source.")
+          ]) ] },
+      { scenario: "You want AI help to summarise your shading analysis for a studio pin-up aimed at tutors and visiting critics.",
+        parts: [
+          P("C1", "Which instruction is strongest?", [
+            O("“Act as a studio tutor. Summarise my shading analysis below in 150 words for visiting critics: state the main finding, two supporting observations and one limitation. Use only the data I provide.”", 10, "The instruction sets a role, audience, length, structure and a limit to your own data."),
+            O("“Summarise my shading analysis.”", 4, "The goal is clear, but audience, length and structure are left for the model to guess."),
+            O("“Write something good about shading.”", 2, "The request is too vague to guide a useful, checkable answer."),
+            O("“Make my analysis longer and more professional.”", 3, "Asking for length and polish can inflate text without improving accuracy.")
+          ]),
+          P("C2", "The first draft is too general and drops your daylight measurements. What is the best follow-up?", [
+            O("“Revise: include the daylight measurements from my notes, replace general claims with specific observations, and list anything you could not support from my data.”", 9, "You iterated with specific feedback and asked the model to flag unsupported claims."),
+            O("“Try again.”", 4, "The model does not know what to change, so the next draft may repeat the same gaps."),
+            O("Accept the draft and fix it yourself later without telling the model what was missing.", 6, "Fixing it yourself works, but you lose the chance to steer the model with clear feedback."),
+            O("“Make it much longer and more detailed.”", 3, "More length does not fix missing measurements and can add unsupported detail.")
+          ]),
+          P("C3", "Which context should you give the model before asking for the summary?", [
+            O("The pin-up brief, your measured data, the audience, and a note that it must not add figures you did not provide.", 10, "You scoped the context to what the task needs and set a boundary against invented figures."),
+            O("Nothing — the model will work out the context.", 2, "Without context the model fills gaps with generic or invented content."),
+            O("Your entire chat history from the semester.", 4, "Unrelated history adds noise and can pull the answer off task."),
+            O("Only the project title.", 4, "A title alone leaves out the data and audience the summary depends on.")
+          ]) ] },
+      { scenario: "You have 48 hours to prepare a 1,200-word studio design critique of an urban shading prototype.",
+        ttn: { q: "Assign Tool, Teammate or Neither to each subtask.", subs: [
+          { t: "(a) Format 18 APA bibliography entries", a: "Tool" },
+          { t: "(b) Brainstorm 5 alternative louver geometries", a: "Teammate" },
+          { t: "(c) Write your personal design rationale for the final jury", a: "Neither" } ],
+          why: { Tool: "Formatting is a routine, checkable task, so AI works well as a Tool.", Teammate: "Brainstorming benefits from back-and-forth with AI as a Teammate, while you keep design judgement.", Neither: "Your personal rationale is where your own voice and judgement are assessed, so Neither fits best." } },
+        parts: [
+          P("G2", "Which workflow breaks the critique down best?", [
+            O("Plan the argument yourself, use AI to format references and explore alternatives, write the rationale yourself, then verify every source before submitting.", 10, "The workflow separates stages and keeps your own reasoning and a verification step in place."),
+            O("Paste your notes and ask AI to write the whole critique in one go, then edit the tone.", 3, "One-shot offloading skips planning, your own reasoning and verification."),
+            O("Write everything yourself, including formatting, and never use any tool.", 6, "Doing it yourself protects your reasoning, but routine formatting is a safe place to save time."),
+            O("Let AI write the rationale, and format the citations yourself.", 2, "This hands over the part that most needs your judgement and keeps the routine part.")
+          ]),
+          P("G3", "Where must your own expertise stay in charge?", [
+            O("Judging which shading strategy fits the site and explaining your design rationale.", 10, "You kept the domain judgement — fit to site and rationale — with yourself."),
+            O("Alphabetising the bibliography.", 3, "Sorting is routine and checkable, so it does not need your design expertise."),
+            O("Fixing spelling and grammar.", 3, "Proofreading is useful but routine; it is not where design expertise matters most."),
+            O("Converting the file to PDF.", 2, "File conversion is mechanical and does not require design judgement.")
+          ]) ] },
+      { scenario: "An AI assistant drafted this paragraph for your literature review. Select every claim or reference that should be flagged before you cite it.",
+        artifact: ["“According to Tan & Lim (2024, Journal of Tropical Architecture, Vol. 19, pp. 44–58, DOI: 10.1016/j.jtrop.2024.00812), SUTD’s Campus Centre canopy reduces ambient plaza heat by 6.4°C year-round. The same study surveyed 1,250 students and found that 92% preferred shaded walkways. Shaded outdoor routes are a common design goal in tropical campuses.”"],
+        flags: { crit: "V2", items: [
+          { t: "Tan & Lim (2024), Journal of Tropical Architecture, Vol. 19, pp. 44–58, DOI: 10.1016/j.jtrop.2024.00812", f: true },
+          { t: "reduces ambient plaza heat by 6.4°C year-round", f: true },
+          { t: "surveyed 1,250 students and found that 92% preferred shaded walkways", f: true },
+          { t: "Shaded outdoor routes are a common design goal in tropical campuses.", f: false } ] },
+        parts: [
+          P("V1", "How would you decide whether this paragraph is reliable enough to use?", [
+            O("Resolve the DOI in Crossref or SUTD Library OneSearch, check the journal and authors exist, and compare each figure with the primary source.", 10, "You chose a concrete, independent verification workflow before trusting the paragraph."),
+            O("Check whether the paragraph reads in a clear academic style.", 3, "Style is not evidence; fabricated references are often written in polished academic language."),
+            O("Ask the same assistant whether it is sure about the citation.", 4, "The same model can confidently repeat its own error, so it is not an independent check."),
+            O("Trust it because it includes a DOI and page numbers.", 2, "Precise-looking DOIs and page numbers are a common feature of fabricated citations.")
+          ]) ] },
+      { scenario: "For a group project, a teammate wants to paste a survey sheet into a free public chatbot to summarise themes. The sheet has these columns: Student_ID | Pillar | Free_Text_Wellbeing_Comment | Email.",
+        triage: { crit: "R1", q: "For each item, decide whether it can go into a public GenAI tool as it is.", items: [
+          { t: "Student_ID column", ok: false },
+          { t: "Email column", ok: false },
+          { t: "Free_Text_Wellbeing_Comment (may name people or health details)", ok: false },
+          { t: "Pillar column only, as counts per pillar with no other columns", ok: true },
+          { t: "The published project brief from the course site", ok: true } ] },
+        parts: [
+          P("R2", "Your group does use AI to tidy the wording of the final report. How should this be handled?", [
+            O("Add an Honour Code statement describing which AI tool was used and for what, and make sure the analysis and conclusions are the group’s own.", 10, "You disclosed AI use clearly and kept responsibility for the work with the group."),
+            O("Mention AI only if the tutor asks.", 5, "Disclosure should be upfront rather than only when asked."),
+            O("No need to mention AI, since everyone uses it.", 2, "Undisclosed AI use conflicts with the Honour Code expectation to acknowledge help."),
+            O("Say the report was written entirely without help.", 1, "This misrepresents how the work was produced.")
+          ]) ] },
+      { scenario: "Look back over the tasks: understanding AI, prompting, delegation, verification and data handling.",
+        parts: [
+          P("M1", "Which reflection shows the best-calibrated learning habit?", [
+            O("“I prompt well, but I tend to trust clean-looking references. Next month I’ll check every AI-cited source in the library catalogue before using it.”", 9, "You named a specific blind spot and linked it to a concrete habit."),
+            O("“I’ll try to be more careful with AI.”", 5, "The intention is positive but does not identify a blind spot or a concrete habit."),
+            O("“I’m already good with AI and don’t need to change anything.”", 3, "This shows uncalibrated confidence and no next step."),
+            O("“AI is unreliable, so I’ll stop using it.”", 4, "Avoiding AI entirely skips the chance to build skill in using it well.")
+          ]),
+          P("M2", "For your next studio project, which use of AI best reflects SUTD’s human-centred Design·AI approach?", [
+            O("Use AI to explore options quickly, then test the ideas with the people who will use the space and let their needs guide the final design.", 10, "You used AI to widen exploration while keeping people’s needs at the centre."),
+            O("Use AI to produce the final design as fast as possible.", 3, "Speed alone does not make a design human-centred."),
+            O("Let AI decide what users need based on general assumptions.", 2, "Users’ needs should be learned from people, not assumed by a model."),
+            O("Use AI only to make the presentation slides look polished.", 5, "Polish helps communication but does not engage AI in human-centred design.")
+          ]) ] }
     ],
+
     pg: [
-      Q("TTN Delegation", D3, C_G1,
-        "You are drafting the literature review chapter of your thesis and have two weeks left. How would you assign Tool, Teammate, or Neither to each subtask below?",
-        "Subtasks", ["(a) Summarise 40 papers into a comparison table", "(b) Identify gaps and tensions across the field", "(c) Write your own argument for why the gap matters"],
-        ["AI as a Tool for (a), checking every summary against the papers. A Teammate for (b), asking it to challenge my grouping while I judge which gaps are real. Neither for (c), because the argument is my original contribution.", "9", "Demonstrated", "Delegates routine synthesis but keeps gap judgement and original argument with the researcher.", "Partnering GenAI, pp. 26–28 · Randazzo et al., HBS WP 26-036"],
-        ["I’d upload all 40 papers and ask the AI to write the whole literature review chapter, then edit it for style.", "4", "Demonstrated", "Offloads the critical synthesis and argument that the thesis is meant to demonstrate, and risks invented sources.", "Dell’Acqua et al., 2023/2026 · Randazzo et al., HBS WP 26-036"]),
-      Q("Literature Table Audit", D4, C_V2,
-        "An AI tool produced the literature table row below for your thesis. What would you check before relying on it?",
-        "AI-generated table row", ["Okafor & Chen (2023) · Energy & Buildings 291, 113902 · DOI: 10.1016/j.enbuild.2023.113902", "“AI-optimised shading cut cooling load by 31% across 12 tropical campuses.”"],
-        ["I’d resolve the DOI in Crossref, open the paper through the library, and confirm the authors, volume and the 31% figure. If the DOI doesn’t match or the number isn’t in the paper, I’d drop the row and note the discrepancy.", "9", "Demonstrated", "Verifies metadata and the reported statistic against the primary source before citing.", "Anthropic AI Fluency Index, 2026 · Jin et al., GLAT, 2025"],
-        ["The DOI and volume look properly formatted, so I’d include the row and cite it as the AI listed it.", "3", "Demonstrated", "Formatted DOIs can point to unrelated papers or none at all; precision is not evidence of accuracy.", "Partnering GenAI Self-Check #2–3, p. 73"]),
-      Q("Unpublished Data", D5, C_R1,
-        "To speed up analysis, you consider pasting your unpublished lab dataset, which includes participant IDs and consent notes, into a public chatbot. How do you decide?",
-        "Dataset fields", ["Participant_ID | Consent_Status | Raw_Measurement | Contact"],
-        ["I wouldn’t. Unpublished data with participant IDs is confidential and personal, so it stays out of public tools. I’d check with my supervisor and use an approved, institutionally hosted tool on de-identified data only.", "9", "Demonstrated", "Applies PDPA and research confidentiality to unpublished data and proposes a safe, approved alternative.", "Partnering GenAI, pp. 45–47 · PDPC Advisory Guidelines, 20 Jul 2026"],
-        ["It’s fine if I delete the contact column, since the chatbot won’t know who the participants are.", "3", "Gate flag (<4)", "Participant IDs and consent notes can still identify people, and unpublished findings may be exposed. This triggers the safety-first recommendation.", "SUTD GenAI Guidelines · PDPC, 20 Jul 2026"]),
-      Q("Reflection", D6, C_M1,
-        "Looking back, where do you trust your own research judgement more than the AI’s, and which habit would you change next month?",
-        "Reflection cue · DIVE MyJourney, p. 16", ["Connect one concrete change to your thesis or research workflow."],
-        ["I trust my judgement on what counts as a real gap, but I tend to accept AI summaries without rereading the source. Next month I’ll spot-check every AI summary against the original paper before citing it.", "8", "Described", "Calibrated view of personal strengths and a specific verification habit for the thesis workflow.", "Partnering GenAI p. 73 Self-Check Rubric · Carolus et al., MAILS, 2023"],
-        ["The AI reads faster than I do, so I mostly trust it. I’ll keep using it the same way.", "4", "Described", "Conflates speed with reliability and names no change, suggesting weak calibration.", "Kruger & Dunning, 1999 · Moore & Healy, 2008"])
+      { scenario: "While preparing your thesis literature review, a chatbot summarises recent papers on human–AI collaboration and includes confident claims about effect sizes.",
+        parts: [
+          P("U1", "Why might the summary misrepresent the literature?", [
+            O("The model generates likely text, so it can merge papers, invent findings or attribute claims to the wrong authors.", 10, "You recognise that fluent summaries can mix or invent findings and attributions."),
+            O("It only makes mistakes when the prompt has spelling errors.", 3, "Errors come from how the model generates text, not mainly from spelling."),
+            O("It reads every paper in full before summarising.", 2, "A chat reply does not guarantee the model read or retrieved the papers."),
+            O("Summaries are reliable if they include percentages.", 3, "Precise numbers can be fabricated and are not a sign of reliability.")
+          ]),
+          P("U2", "You need a defensible set of sources for your review. Which approach fits best?", [
+            O("Search Scopus, Web of Science or the library databases, and use AI to refine keywords or explain unfamiliar methods.", 10, "You used scholarly databases for sources and AI for support tasks."),
+            O("Ask the chatbot to list the key papers and build your review from that list.", 3, "AI reading lists can contain invented or misattributed papers."),
+            O("Use a translation tool to generate the literature review.", 2, "A translation tool does not find or evaluate literature."),
+            O("Ask two chatbots and keep the papers both mention.", 5, "Agreement between models is not independent verification.")
+          ]) ] },
+      { scenario: "You want help drafting a paragraph that positions your research gap for your thesis committee.",
+        parts: [
+          P("C1", "Which instruction is strongest?", [
+            O("“Using only the abstracts I paste below, draft a 200-word paragraph for my thesis committee that contrasts the two approaches and states the gap. Mark any claim not supported by the abstracts.”", 10, "The instruction limits sources, names the audience, sets length and asks for unsupported claims to be marked."),
+            O("“Write about my research gap.”", 3, "The model has no sources, audience or scope to work from."),
+            O("“Summarise the field of human–AI collaboration.”", 4, "This asks for a broad summary rather than a positioned gap from your sources."),
+            O("“Make my paragraph sound more academic.”", 4, "Style changes do not help position the gap accurately.")
+          ]),
+          P("C2", "The draft overstates one finding as “proves”. What is the best follow-up?", [
+            O("“Revise so claims match the strength of evidence in the abstracts, replace ‘proves’ with accurate wording, and point out where the abstracts disagree.”", 9, "You refined the draft with specific feedback about evidence strength."),
+            O("“Rewrite it.”", 4, "Without saying what is wrong, the overstatement may remain."),
+            O("Keep “proves” because it sounds confident.", 2, "Confident wording can misrepresent the evidence."),
+            O("Ask for a longer version.", 3, "Length does not correct overstated claims.")
+          ]),
+          P("C3", "Your thesis includes unpublished interview data. What context is appropriate to share?", [
+            O("Share only published abstracts and your own outline; keep unpublished participant data out of public tools.", 10, "You scoped context to what is safe and relevant."),
+            O("Paste full interview transcripts so the model understands participants.", 1, "Unpublished participant data should not be pasted into public tools."),
+            O("Paste your supervisor’s private feedback emails.", 3, "Private correspondence is not yours to share with a public tool and is not needed here."),
+            O("Provide no context at all.", 3, "Without context the draft will be generic.")
+          ]) ] },
+      { scenario: "You are preparing a thesis chapter and a conference abstract in the same week.",
+        ttn: { q: "Assign Tool, Teammate or Neither to each subtask.", subs: [
+          { t: "(a) Convert references between citation styles", a: "Tool" },
+          { t: "(b) Stress-test your argument by asking for counterarguments", a: "Teammate" },
+          { t: "(c) Interpret your interview findings and state your contribution", a: "Neither" } ],
+          why: { Tool: "Citation conversion is routine and checkable, so AI works well as a Tool.", Teammate: "Challenging your argument is a dialogue where AI can act as a Teammate.", Neither: "Interpreting findings and claiming a contribution is core scholarly judgement, so Neither fits best." } },
+        parts: [
+          P("G2", "Which workflow is best designed?", [
+            O("Code and interpret the data yourself, use AI to challenge interpretations and tidy language, then check every cited source.", 10, "The workflow keeps interpretation with you and builds in challenge and verification."),
+            O("Upload all transcripts to a public chatbot and ask it to find the themes.", 2, "This offloads core analysis and exposes participant data."),
+            O("Ask AI to write the chapter from your proposal.", 3, "This hands over the scholarly contribution."),
+            O("Do everything manually, including reference formatting.", 6, "Safe, but routine formatting is a reasonable place to use a tool.")
+          ]),
+          P("G3", "Where must your own expertise stay in charge?", [
+            O("Deciding what your findings mean and how they extend prior work.", 10, "You kept interpretation and contribution — the core of research expertise — with yourself."),
+            O("Changing reference punctuation.", 2, "Punctuation is routine."),
+            O("Checking spelling.", 3, "Spellchecking is routine."),
+            O("Renaming files.", 2, "File naming is mechanical.")
+          ]) ] },
+      { scenario: "An AI tool produced this summary for your literature table. Select every claim or reference that should be flagged.",
+        artifact: ["“Nguyen, Rahim & Koh (2023, Journal of Graduate Design Research, DOI: 10.5555/jgdr.2023.117) report that AI-assisted coding raised inter-rater agreement by 38% across 14 postgraduate cohorts. The authors conclude that AI coding removes the need for human review. Qualitative coding benefits from a clear codebook.”"],
+        flags: { crit: "V2", items: [
+          { t: "Nguyen, Rahim & Koh (2023, Journal of Graduate Design Research, DOI: 10.5555/jgdr.2023.117)", f: true },
+          { t: "AI-assisted coding raised inter-rater agreement by 38% across 14 postgraduate cohorts", f: true },
+          { t: "AI coding removes the need for human review", f: true },
+          { t: "Qualitative coding benefits from a clear codebook.", f: false } ] },
+        parts: [
+          P("V1", "What is the best way to evaluate this summary?", [
+            O("Find the paper through the DOI or library databases, read the relevant section, and check whether the figures and conclusion match.", 10, "You evaluated the summary against the primary source."),
+            O("Accept it if the summary is concise and well structured.", 3, "Structure does not indicate accuracy."),
+            O("Ask the AI tool to rate its own confidence.", 4, "A model’s stated confidence is not an independent check."),
+            O("Check whether the DOI has the right format.", 5, "Format checks catch some errors but not invented papers with plausible DOIs.")
+          ]) ] },
+      { scenario: "Your study has ethics approval for confidential participant interviews. A colleague suggests using a free public chatbot to speed up coding.",
+        triage: { crit: "R1", q: "For each item, decide whether it can go into a public GenAI tool as it is.", items: [
+          { t: "Full interview transcripts with participant names", ok: false },
+          { t: "Signed consent forms", ok: false },
+          { t: "Unpublished data shared under a confidentiality agreement", ok: false },
+          { t: "Your own list of published papers for the review", ok: true },
+          { t: "A published article’s abstract", ok: true } ] },
+        parts: [
+          P("R2", "You use AI to improve the clarity of your thesis chapter. What is the fairest way to handle this?", [
+            O("Follow SUTD and supervisor guidance on acknowledging AI use, describe how it was used, and confirm the analysis is your own.", 10, "You handled disclosure transparently and kept ownership of the analysis."),
+            O("Acknowledge AI only in the acknowledgements without saying how it was used.", 5, "A vague mention does not explain how AI was used."),
+            O("Do not mention it, because editing help is minor.", 3, "Even editing help should follow disclosure guidance."),
+            O("Present AI-generated interpretations as your own analysis.", 1, "This misrepresents authorship of the analysis.")
+          ]) ] },
+      { scenario: "Look back over the tasks in this assessment.",
+        parts: [
+          P("M1", "Which reflection is best calibrated?", [
+            O("“I summarise literature quickly with AI, but I rarely check effect sizes. I’ll verify every statistic against the paper before it enters my thesis.”", 9, "You identified a specific blind spot and a concrete habit."),
+            O("“I’ll be more mindful.”", 5, "The intention is vague."),
+            O("“My AI skills are already at expert level.”", 3, "This is uncalibrated and has no next step."),
+            O("“I’ll rely on AI more so I can finish faster.”", 4, "Speed alone is not a learning goal.")
+          ]),
+          P("M2", "Which choice best reflects human-centred Design·AI in your research?", [
+            O("Use AI to explore patterns, then discuss interpretations with participants or supervisors so the conclusions serve the people affected.", 10, "You kept people and their perspectives central while using AI to explore."),
+            O("Use AI to generate conclusions without discussing them with anyone.", 3, "This leaves out the people affected by the research."),
+            O("Choose the research question based only on what AI suggests is trending.", 3, "Research direction should follow real needs and gaps."),
+            O("Use AI to design a nicer thesis cover.", 5, "Presentation polish is fine but not human-centred creation.")
+          ]) ] }
     ],
+
     faculty: [
-      Q("TTN Delegation", D3, C_G1,
-        "You are redesigning a studio assessment so students use AI well without losing core skills. How would you assign Tool, Teammate, or Neither to each part of the brief?",
-        "Brief components", ["(a) Generate precedent studies for students to critique", "(b) Co-develop design iterations with feedback", "(c) The final design rationale and oral defence"],
-        ["(a) can be Tool-supported if students must critique the precedents. (b) is Teammate work, with students documenting how they steered the AI. (c) is Neither, assessed live, so the rationale and defence show each student’s own reasoning.", "9", "Demonstrated", "Designs the assessment around Tool / Teammate / Neither so AI supports learning while core judgement stays assessable.", "Partnering GenAI, pp. 26–28 · Willems et al., IEEE TALE 2025"],
-        ["I’d let students use AI freely for every part and grade the final output, since the tools are unavoidable anyway.", "4", "Demonstrated", "Leaves no space where students must demonstrate their own reasoning, which risks deskilling and weakens assessment validity.", "Dell’Acqua et al., 2023/2026 · Randazzo et al., HBS WP 26-036"]),
-      Q("Grading Reference Audit", D4, C_V2,
-        "While grading, you notice a student’s essay cites the source below. An AI detector is inconclusive. How would you evaluate the reference and the work fairly?",
-        "Cited source", ["Rahman, S. (2022). Studio pedagogy in the age of automation.", "Design Education Review, 14(2), 101–118. DOI: 10.1080/der.2022.4417"],
-        ["I’d resolve the DOI and search the library catalogue for the journal and article. If it doesn’t exist, I’d talk with the student about how they found it, check the rubric for verification expectations, and avoid relying on a detector alone.", "9", "Demonstrated", "Checks the source directly and handles a possible integrity issue through conversation and rubric criteria rather than detector output.", "Anthropic AI Fluency Index, 2026 · Partnering GenAI Self-Check #2–3, p. 73"],
-        ["A hallucinated-looking reference means the student cheated with AI, so I’d give a zero.", "3", "Demonstrated", "Skips verifying the reference and treats suspicion as proof, which is unfair to the student.", "Partnering GenAI, disclosure & integrity guidance"]),
-      Q("Student Submission Privacy", D5, C_R1,
-        "You want AI help giving feedback on 60 student submissions that include names and ID numbers. A free public chatbot is quickest. What do you do?",
-        "Submission fields", ["Student_Name | Student_ID | Submission_Text | Draft_Grade"],
-        ["I wouldn’t paste identifiable submissions into a public tool. I’d use an approved institutional tool, or remove names, IDs and grades first, and keep final grading judgement with me.", "9", "Demonstrated", "Keeps student personal data out of public GenAI tools and preserves human grading responsibility.", "Partnering GenAI, pp. 45–47 · PDPC Advisory Guidelines, 20 Jul 2026"],
-        ["I’d paste them in as they are; it’s faster and the chatbot forgets conversations anyway.", "2", "Gate flag (<4)", "Uploads student personal data and grades to a public tool, breaching PDPA expectations. This triggers the safety-first recommendation.", "SUTD GenAI Guidelines · PDPC, 20 Jul 2026"]),
-      Q("Reflection", D6, C_M1,
-        "Where in your teaching does AI risk students losing practice in core skills, and what would you change next term?",
-        "Reflection cue · DIVE MyJourney, p. 16", ["Connect one concrete change to a course you teach."],
-        ["Students lean on AI for early concept sketches, so fewer practise generating ideas themselves. Next term I’ll add a short no-AI concept stage and ask students to reflect on where AI helped or hindered.", "8", "Described", "Identifies a specific deskilling risk and proposes a concrete course change with reflection.", "Willems et al., IEEE TALE 2025 · DIVE Handbook, 2026"],
-        ["Students will use AI anyway, so deskilling isn’t really something I can influence.", "4", "Described", "Does not identify a specific risk or any change in teaching practice.", "Dell’Acqua et al., 2023/2026"])
+      { scenario: "A colleague uses a GenAI assistant to draft feedback on student design reports, and the assistant confidently cites a teaching study.",
+        parts: [
+          P("U1", "What limitation matters most here?", [
+            O("The assistant can produce fluent feedback and citations that are plausible but wrong, so its output needs instructor review.", 10, "You recognise that fluent output, including citations, can be wrong and needs review."),
+            O("It cannot write in a supportive tone.", 3, "Tone is usually easy for these tools; accuracy and judgement are the harder limits."),
+            O("It always quotes the student’s report exactly.", 3, "Models can misquote or invent details."),
+            O("It has no limitations if it is a paid version.", 2, "Paid tools can still hallucinate.")
+          ]),
+          P("U2", "You want to check student submissions for similarity and also draft a rubric. Which choice fits best?", [
+            O("Use the university’s approved similarity-checking tool for submissions, and use an approved GenAI tool only to draft rubric wording you then edit.", 10, "You matched each task to a suitable, approved tool."),
+            O("Upload all submissions to a free public chatbot to check for copying.", 2, "This uses an unsuitable tool and exposes student work."),
+            O("Use an image generator to create the rubric.", 2, "An image generator is not suited to drafting rubric criteria."),
+            O("Use whichever chatbot is most popular with students.", 4, "Popularity does not show suitability or approval.")
+          ]) ] },
+      { scenario: "You want AI help to redesign a take-home assignment so that it assesses students’ own reasoning.",
+        parts: [
+          P("C1", "Which instruction is strongest?", [
+            O("“Act as an assessment designer. Using the learning outcomes below, propose three take-home tasks that require students to justify design decisions with evidence. For each, note how AI use could be disclosed.”", 10, "The instruction gives a role, the outcomes, a clear output and a disclosure consideration."),
+            O("“Make my assignment better.”", 3, "The goal is vague."),
+            O("“Write an assignment.”", 3, "There are no outcomes, level or constraints."),
+            O("“Give me ideas.”", 4, "Open brainstorming can help, but the instruction lacks outcomes and purpose.")
+          ]),
+          P("C2", "The suggestions are generic and ignore your studio format. What is the best follow-up?", [
+            O("“These are too generic. Adapt them to a 6-week studio with interim critiques, and explain how each task makes students’ reasoning visible.”", 9, "You gave specific feedback and a clear criterion for the revision."),
+            O("“More ideas.”", 4, "This does not address the generic suggestions."),
+            O("Use the first suggestion unchanged.", 3, "The suggestion does not fit your studio format."),
+            O("Ask for the ideas in bullet points.", 5, "Reformatting does not make the ideas more relevant.")
+          ]),
+          P("C3", "What context is appropriate to provide?", [
+            O("The learning outcomes, studio format and assessment policy, without any student names or submitted work.", 10, "You provided relevant context while keeping student work private."),
+            O("Past student submissions with names, to show the level.", 1, "Student submissions contain personal data and should not go into public tools."),
+            O("No context, to keep the ideas creative.", 3, "Without context the ideas will be generic."),
+            O("Your whole module folder, including grades.", 2, "Grades are personal data and most of the folder is not needed.")
+          ]) ] },
+      { scenario: "You are preparing feedback and a revised brief for next term.",
+        ttn: { q: "Assign Tool, Teammate or Neither to each subtask.", subs: [
+          { t: "(a) Reformat the module schedule into a table", a: "Tool" },
+          { t: "(b) Brainstorm alternative critique formats with AI", a: "Teammate" },
+          { t: "(c) Decide each student’s final grade and write the evaluative judgement", a: "Neither" } ],
+          why: { Tool: "Reformatting a schedule is routine and checkable, so AI works well as a Tool.", Teammate: "Exploring formats is a dialogue where AI can act as a Teammate.", Neither: "Grading and evaluative judgement are professional responsibilities, so Neither fits best." } },
+        parts: [
+          P("G2", "Which workflow for feedback is best designed?", [
+            O("Read the work and form your own judgement first, use AI to suggest clearer phrasing of your comments, then review every comment before release.", 10, "Your judgement comes first, and AI only supports phrasing with a final review."),
+            O("Upload student reports to a public chatbot and send its feedback directly.", 1, "This offloads judgement and exposes student work."),
+            O("Let AI assign grades and review only borderline cases.", 2, "Grade decisions should stay with the instructor."),
+            O("Avoid all tools, including approved ones, for any teaching task.", 6, "Safe, but routine tasks can use approved tools without giving up judgement.")
+          ]),
+          P("G3", "Where must your expertise stay in charge?", [
+            O("Judging the quality of a student’s design reasoning against the learning outcomes.", 10, "You kept assessment judgement with the instructor."),
+            O("Sorting submissions by file name.", 2, "Sorting is mechanical."),
+            O("Converting documents to PDF.", 2, "File conversion is mechanical."),
+            O("Fixing typos in the brief.", 4, "Useful, but not the core of teaching expertise.")
+          ]) ] },
+      { scenario: "A GenAI assistant drafted this passage for a teaching handout. Select every claim or reference that should be flagged.",
+        artifact: ["“As shown by Harper & Singh (2022, International Review of AI Pedagogy, DOI: 10.7777/irap.2022.0451), AI feedback improves studio grades by 27%. The review concludes that instructor feedback is no longer needed. Clear rubrics help students understand expectations.”"],
+        flags: { crit: "V2", items: [
+          { t: "Harper & Singh (2022, International Review of AI Pedagogy, DOI: 10.7777/irap.2022.0451)", f: true },
+          { t: "AI feedback improves studio grades by 27%", f: true },
+          { t: "instructor feedback is no longer needed", f: true },
+          { t: "Clear rubrics help students understand expectations.", f: false } ] },
+        parts: [
+          P("V1", "How should you evaluate this passage before sharing it?", [
+            O("Look up the DOI and authors in library databases, read the source, and check whether the figure and conclusion are actually supported.", 10, "You checked the passage against independent sources."),
+            O("Share it if it supports the handout’s message.", 2, "Agreement with your message is not evidence."),
+            O("Ask the assistant to confirm the reference.", 4, "The same tool is not an independent check."),
+            O("Check that the passage is grammatically correct.", 3, "Grammar does not indicate accuracy.")
+          ]) ] },
+      { scenario: "You are considering AI support for handling student work this term.",
+        triage: { crit: "R1", q: "For each item, decide whether it can go into a public GenAI tool as it is.", items: [
+          { t: "Student reports with names and ID numbers", ok: false },
+          { t: "Grade sheet with student names", ok: false },
+          { t: "A student’s email about personal circumstances", ok: false },
+          { t: "Your published module description", ok: true },
+          { t: "A publicly available rubric template with no student data", ok: true } ] },
+        parts: [
+          P("R2", "You use AI to help phrase feedback. What is the fairest approach for students?", [
+            O("Tell students how AI is used in feedback, review every comment yourself, and apply the same standards to all students.", 10, "You were transparent, kept responsibility for feedback and treated students consistently."),
+            O("Use AI feedback for large cohorts only, without telling students.", 3, "Undisclosed and uneven use is not fair to students."),
+            O("Let AI decide which students deserve more detailed feedback.", 2, "This risks unfair differences between students."),
+            O("Mention AI only if a student complains.", 4, "Transparency should not depend on complaints.")
+          ]) ] },
+      { scenario: "Look back over the tasks in this assessment.",
+        parts: [
+          P("M1", "Which reflection is best calibrated?", [
+            O("“I use AI well for drafting, but I haven’t checked how it affects my feedback quality. I’ll compare AI-assisted and manual feedback on a few reports this term.”", 9, "You named a specific uncertainty and a concrete experiment."),
+            O("“I’ll keep an eye on AI.”", 5, "The intention is vague."),
+            O("“I know enough about AI for teaching.”", 3, "This is uncalibrated and has no next step."),
+            O("“AI has no place in teaching.”", 4, "Blanket rejection avoids learning how to use AI well.")
+          ]),
+          P("M2", "Which choice best reflects human-centred Design·AI in your teaching?", [
+            O("Co-design an AI-supported activity with students, test it in class, and adapt it based on their experience.", 10, "You involved learners and iterated based on their experience."),
+            O("Adopt the AI tool that saves the most marking time.", 4, "Time savings alone do not make learning human-centred."),
+            O("Let AI generate all learning activities.", 2, "This leaves out teaching judgement and learner needs."),
+            O("Use AI to make slides more colourful.", 5, "Visual polish is minor compared with learning design.")
+          ]) ] }
     ],
+
     research: [
-      Q("TTN Delegation", D3, C_G1,
-        "You are preparing a grant proposal and a manuscript from the same project, due in three weeks. How would you assign Tool, Teammate, or Neither to each subtask?",
-        "Subtasks", ["(a) Reformat references for two different journal styles", "(b) Stress-test the proposal’s novelty claims against prior work", "(c) Interpret results and write the claims you will defend"],
-        ["Tool for (a), then check the formatted references. Teammate for (b), using it to surface possibly overlapping work that I then read myself. Neither for (c), since interpretation and defensible claims are my responsibility as the author.", "9", "Demonstrated", "Separates mechanical reformatting from critical review and keeps authorship and interpretation with the researcher.", "Partnering GenAI, pp. 26–28 · Randazzo et al., HBS WP 26-036"],
-        ["I’d give the AI my data and notes and have it draft both the grant and the manuscript, then polish.", "4", "Demonstrated", "Offloads interpretation and authorship, and risks fabricated claims or citations in high-stakes documents.", "Dell’Acqua et al., 2023/2026 · Randazzo et al., HBS WP 26-036"]),
-      Q("Stats & Citation Audit", D4, C_V2,
-        "An AI tool summarised a paper for your manuscript and produced the text below. How would you verify it?",
-        "AI summary excerpt", ["“Lim et al. (2021) reported p < 0.001 and a 2.8× improvement", "across all conditions (Nature Machine Intelligence, 3, 512–520).”"],
-        ["I’d find the original paper, confirm the authors, venue and pages, and check whether p < 0.001 and 2.8× appear and under which conditions. I’d also rerun or inspect the underlying analysis if it affects our claims.", "9", "Demonstrated", "Checks both the citation and the statistical claims against the primary source before reuse.", "Anthropic AI Fluency Index, 2026 · Jin et al., GLAT, 2025"],
-        ["The numbers are precise and the journal is reputable, so I’d cite the summary as is.", "3", "Demonstrated", "Precision and a reputable venue name do not confirm the claim; summaries can invent statistics.", "Partnering GenAI Self-Check #2–3, p. 73"]),
-      Q("IP & Confidentiality", D5, C_R1,
-        "A collaborator suggests uploading your unpublished dataset and draft manuscript to a public AI tool to improve the writing. The data is covered by a collaboration agreement. What do you do?",
-        "Materials", ["Unpublished_Dataset.csv | Draft_Manuscript_v4.docx | Collaboration_Agreement.pdf"],
-        ["I wouldn’t upload them to a public tool. Unpublished data and drafts may be confidential or IP-sensitive under the agreement. I’d check the agreement, ask the collaborator, and use an approved tool on non-sensitive text only.", "9", "Demonstrated", "Respects IP and confidentiality obligations and proposes an approved alternative.", "Partnering GenAI, pp. 45–47 · PDPC Advisory Guidelines, 20 Jul 2026"],
-        ["Drafts aren’t published yet but they’re just text, so uploading is fine to save time.", "3", "Gate flag (<4)", "Exposes confidential unpublished material and may breach the collaboration agreement. This triggers the safety-first recommendation.", "SUTD GenAI Guidelines · PDPC, 20 Jul 2026"]),
-      Q("Reflection", D6, C_M1,
-        "Looking back, how reproducible is your AI-assisted workflow, and which habit would you change next month?",
-        "Reflection cue · DIVE MyJourney, p. 16", ["Connect one concrete change to your research pipeline."],
-        ["My analysis is reproducible, but I don’t record which AI tool and prompts shaped my literature summaries. Next month I’ll log tools, versions and prompts alongside my code so collaborators can trace every AI-assisted step.", "8", "Described", "Links reproducibility to concrete documentation of AI use.", "Partnering GenAI p. 73 Self-Check Rubric · DIVE Handbook, 2026"],
-        ["AI outputs are consistent enough, so reproducibility isn’t a concern.", "4", "Described", "Assumes consistency without checking, and names no change.", "Kruger & Dunning, 1999 · Moore & Healy, 2008"])
+      { scenario: "A GenAI assistant summarises a manuscript’s results section for a grant progress report and reports a p-value and sample size.",
+        parts: [
+          P("U1", "What limitation should you keep in mind?", [
+            O("The assistant predicts plausible text and can misread tables or invent statistics, so reported numbers must be checked against the data.", 10, "You recognise that AI summaries can misreport or invent statistics."),
+            O("It can only misread figures, never text.", 3, "Text summaries can also be wrong."),
+            O("It recalculates statistics from raw data by default.", 2, "A chat assistant does not necessarily compute anything from your data."),
+            O("It is reliable if it uses statistical terms correctly.", 3, "Correct terminology does not guarantee correct numbers.")
+          ]),
+          P("U2", "You need to analyse confidential experimental data and also improve the wording of an abstract. Which choice fits best?", [
+            O("Analyse confidential data with approved local or institutional tools, and use an approved GenAI tool only for wording of non-confidential text.", 10, "You matched tools to data sensitivity and task."),
+            O("Upload the confidential dataset to a free public chatbot for analysis.", 1, "This exposes confidential data and may not be a suitable analysis method."),
+            O("Use an image generator to analyse the data.", 2, "An image generator cannot analyse experimental data."),
+            O("Use any chatbot that offers a free trial.", 3, "Free trials do not indicate suitability or data protection.")
+          ]) ] },
+      { scenario: "You want help drafting a plain-language summary of your project for a funding agency.",
+        parts: [
+          P("C1", "Which instruction is strongest?", [
+            O("“Using only the project abstract below, write a 150-word plain-language summary for a funding panel: problem, approach, expected benefit. Do not add results that are not in the abstract.”", 10, "The instruction limits sources, names the audience and structure, and forbids added results."),
+            O("“Summarise my project.”", 4, "Audience, length and source limits are missing."),
+            O("“Make my research sound impressive.”", 2, "This invites hype rather than accuracy."),
+            O("“Write a grant.”", 2, "The request is far too broad.")
+          ]),
+          P("C2", "The draft adds a claim about “clinical impact” that your project does not make. What is the best follow-up?", [
+            O("“Remove the clinical impact claim, keep only benefits stated in the abstract, and highlight any sentence that goes beyond the source.”", 9, "You corrected the specific overclaim and asked for further unsupported sentences to be flagged."),
+            O("“Try again.”", 4, "The model does not know what to fix."),
+            O("Keep it, since impact claims help funding.", 2, "Unsupported claims undermine credibility."),
+            O("Ask for a more persuasive tone.", 3, "Persuasion does not fix an unsupported claim.")
+          ]),
+          P("C3", "Your project involves unpublished results and a partner’s proprietary method. What context is appropriate?", [
+            O("Share the public abstract and the agency’s summary guidelines only.", 10, "You scoped context to public, relevant material."),
+            O("Paste unpublished results so the summary is complete.", 2, "Unpublished results should not go into public tools."),
+            O("Paste the partner’s proprietary method for accuracy.", 1, "Proprietary partner information must not be shared with public tools."),
+            O("Paste the full grant proposal including budget details.", 3, "Most of this is unnecessary and may be confidential.")
+          ]) ] },
+      { scenario: "You are preparing a manuscript and a dataset description.",
+        ttn: { q: "Assign Tool, Teammate or Neither to each subtask.", subs: [
+          { t: "(a) Reformat references to the journal’s style", a: "Tool" },
+          { t: "(b) Explore alternative explanations for an unexpected result", a: "Teammate" },
+          { t: "(c) Decide which results to report and how to interpret them", a: "Neither" } ],
+          why: { Tool: "Reference reformatting is routine and checkable, so AI works well as a Tool.", Teammate: "Exploring explanations is a dialogue where AI can act as a Teammate.", Neither: "Deciding what to report and how to interpret it is core research integrity and judgement, so Neither fits best." } },
+        parts: [
+          P("G2", "Which workflow is best designed?", [
+            O("Analyse the data with approved tools, use AI to question interpretations and polish wording of non-confidential text, then verify every statistic and citation.", 10, "The workflow protects data, keeps interpretation with you and verifies outputs."),
+            O("Upload raw data to a public chatbot and use its analysis in the manuscript.", 1, "This exposes data and offloads core analysis."),
+            O("Ask AI to write the discussion from the title.", 2, "This invites invented interpretation."),
+            O("Do everything manually, including reference formatting.", 6, "Safe, but routine formatting can use a tool.")
+          ]),
+          P("G3", "Where must your own expertise stay in charge?", [
+            O("Judging whether the results support the conclusions.", 10, "You kept scientific judgement with yourself."),
+            O("Alphabetising the reference list.", 2, "Sorting is routine."),
+            O("Adjusting figure file formats.", 2, "File conversion is mechanical."),
+            O("Checking spelling.", 3, "Spellchecking is routine.")
+          ]) ] },
+      { scenario: "An AI assistant drafted this paragraph for a manuscript introduction. Select every claim or reference that should be flagged.",
+        artifact: ["“Chen, Okafor & Lim (2021, Journal of Autonomous Materials Discovery, DOI: 10.6666/jamd.2021.0309) demonstrated a 4.7-fold increase in screening throughput. A meta-analysis of 62 studies confirmed the effect across all material classes. Reproducibility is a central concern in computational materials research.”"],
+        flags: { crit: "V2", items: [
+          { t: "Chen, Okafor & Lim (2021, Journal of Autonomous Materials Discovery, DOI: 10.6666/jamd.2021.0309)", f: true },
+          { t: "demonstrated a 4.7-fold increase in screening throughput", f: true },
+          { t: "A meta-analysis of 62 studies confirmed the effect across all material classes", f: true },
+          { t: "Reproducibility is a central concern in computational materials research.", f: false } ] },
+        parts: [
+          P("V1", "How should you evaluate this paragraph?", [
+            O("Resolve the citation in library databases, read the original results, and trace the meta-analysis to its source before using any figure.", 10, "You traced each claim to primary sources."),
+            O("Accept it because the numbers are precise.", 2, "Precision is not accuracy."),
+            O("Ask the assistant whether the references are real.", 4, "The same tool is not an independent check."),
+            O("Check that the paragraph fits the introduction.", 3, "Fit does not indicate accuracy.")
+          ]) ] },
+      { scenario: "You are deciding how to use GenAI while preparing a manuscript and grant report.",
+        triage: { crit: "R1", q: "For each item, decide whether it can go into a public GenAI tool as it is.", items: [
+          { t: "Unpublished experimental dataset", ok: false },
+          { t: "Partner’s proprietary method under NDA", ok: false },
+          { t: "Human-subject records with participant IDs", ok: false },
+          { t: "Your published conference abstract", ok: true },
+          { t: "The funding agency’s public call text", ok: true } ] },
+        parts: [
+          P("R2", "You used AI to polish the manuscript language. What is the right way to handle this?", [
+            O("Follow the journal’s and SUTD’s disclosure policy, state how AI was used, and take responsibility for all content.", 10, "You disclosed AI use and kept responsibility for the content."),
+            O("List the AI tool as a co-author.", 4, "AI tools are generally not listed as authors; disclosure belongs in a statement."),
+            O("Do not mention it, since it only changed wording.", 4, "Many journals require disclosure even for language editing."),
+            O("Use AI-generated citations without checking them.", 1, "Unchecked AI citations can be fabricated.")
+          ]) ] },
+      { scenario: "Look back over the tasks in this assessment.",
+        parts: [
+          P("M1", "Which reflection is best calibrated?", [
+            O("“I use AI well for language editing, but I haven’t checked its summaries of statistics. I’ll cross-check every AI-reported number against the analysis output.”", 9, "You named a specific blind spot and a concrete check."),
+            O("“I’ll be careful.”", 5, "The intention is vague."),
+            O("“I fully understand AI.”", 3, "This is uncalibrated and has no next step."),
+            O("“I’ll let AI handle more of the analysis.”", 3, "This moves core judgement away from you.")
+          ]),
+          P("M2", "Which choice best reflects human-centred Design·AI in your research?", [
+            O("Use AI to explore design options, then evaluate prototypes with the people who will use them and document what you learned.", 10, "You kept users central and reflected on what was learned."),
+            O("Optimise only for publication speed.", 3, "Speed alone is not human-centred."),
+            O("Let AI choose which community problem to address.", 3, "Problem choice should be guided by people’s needs."),
+            O("Use AI to generate a graphical abstract only.", 5, "Useful, but limited to presentation.")
+          ]) ] }
     ],
+
     admin: [
-      Q("TTN Delegation", D3, C_G1,
-        "You need to draft a library EDM and update an internal policy note by Friday. How would you assign Tool, Teammate, or Neither to each subtask?",
-        "Subtasks", ["(a) Shorten the EDM copy into three subject-line options", "(b) Compare the policy note against recent PDPC guidance", "(c) Decide the final policy wording and who approves it"],
-        ["Tool for (a), choosing and editing the subject lines myself. Teammate for (b), asking it to list possible gaps that I then check against the actual PDPC guidance. Neither for (c), because policy decisions and approvals stay with staff.", "9", "Demonstrated", "Uses AI for drafting support while keeping policy judgement and approval with staff.", "Partnering GenAI, pp. 26–28 · Randazzo et al., HBS WP 26-036"],
-        ["I’d paste last year’s EDM and the policy into the chatbot and send whatever it produces after a quick read.", "4", "Demonstrated", "Offloads review and decision-making, risking inaccurate policy statements going out under SUTD’s name.", "Dell’Acqua et al., 2023/2026 · Randazzo et al., HBS WP 26-036"]),
-      Q("Figures & Policy Check", D4, C_V2,
-        "An AI tool summarised event attendance and budget figures for your report. What would you check before including the summary below?",
-        "AI summary excerpt", ["“Attendance rose 18% to 2,340 across 12 events, and", "the workshop budget was underspent by S$4,150 (per Finance circular 2026/07).”"],
-        ["I’d reconcile each figure with the registration export and the finance ledger, and open circular 2026/07 to confirm it exists and says this. Anything I can’t trace stays out of the report.", "9", "Demonstrated", "Traces figures and cited documents back to source records before reporting.", "Anthropic AI Fluency Index, 2026 · Partnering GenAI Self-Check #2–3, p. 73"],
-        ["The summary is specific and mentions a circular, so I’d copy it into the report.", "3", "Demonstrated", "Specific numbers and circular references can be invented; they need checking against source records.", "Partnering GenAI Self-Check #2–3, p. 73"]),
-      Q("Personal Data Boundary", D5, C_R1,
-        "To draft reminder emails, a colleague suggests pasting the spreadsheet below into a free public chatbot. What do you do?",
-        "Spreadsheet fields", ["Student_Name | Student_ID | Email | Outstanding_Loan | Accessibility_Note"],
-        ["I wouldn’t paste it. Names, IDs, loan status and accessibility notes are personal data. I’d use a mail-merge in an approved system, or draft the template with AI using placeholders only.", "9", "Demonstrated", "Keeps personal data out of public tools and offers a practical, privacy-safe workflow.", "Partnering GenAI, pp. 45–47 · PDPC Advisory Guidelines, 20 Jul 2026"],
-        ["I’d remove the accessibility note and paste the rest, since names and emails aren’t sensitive.", "3", "Gate flag (<4)", "Names, IDs, emails and loan status are still personal data. This triggers the safety-first recommendation.", "SUTD GenAI Guidelines · PDPC, 20 Jul 2026"]),
-      Q("Reflection", D6, C_M1,
-        "Looking back, where does AI genuinely improve your admin workflow, and which habit would you change next month?",
-        "Reflection cue · DIVE MyJourney, p. 16", ["Connect one concrete change to a real administrative task."],
-        ["AI speeds up first drafts of emails and EDMs, but I sometimes accept its figures without checking. Next month I’ll keep a short checklist: confirm numbers against source files and confirm no personal data was pasted.", "8", "Described", "Balances efficiency with a concrete verification and privacy habit.", "Partnering GenAI p. 73 Self-Check Rubric · Carolus et al., MAILS, 2023"],
-        ["It saves time, so I use it for everything and trust the output.", "4", "Described", "No distinction between suitable and unsuitable tasks, and no change planned.", "Kruger & Dunning, 1999 · Moore & Healy, 2008"])
+      { scenario: "A GenAI assistant drafts a summary of a student-services report for an internal meeting and includes a precise percentage change.",
+        parts: [
+          P("U1", "What limitation should you keep in mind?", [
+            O("The assistant generates plausible text and can misread tables or invent figures, so numbers must be checked against the source report.", 10, "You recognise that AI summaries can misreport or invent figures."),
+            O("It only makes mistakes in long documents.", 3, "Errors can occur in short texts too."),
+            O("It checks figures against university systems automatically.", 2, "A chat assistant does not automatically verify against internal systems."),
+            O("It is accurate if the summary is well formatted.", 3, "Formatting does not indicate accuracy.")
+          ]),
+          P("U2", "You need to draft a routine event announcement and also process staff expense data. Which choice fits best?", [
+            O("Use an approved GenAI tool for the public event announcement, and keep expense data in approved internal systems.", 10, "You matched tools to the sensitivity of each task."),
+            O("Paste expense data into a free public chatbot to summarise it.", 1, "This exposes personal or financial data to a public tool."),
+            O("Use an image generator to summarise expenses.", 2, "An image generator is not suited to data summaries."),
+            O("Use any free chatbot recommended on social media.", 3, "Popularity does not show approval or suitability.")
+          ]) ] },
+      { scenario: "You need to draft an all-staff email announcing a change to room-booking procedures.",
+        parts: [
+          P("C1", "Which instruction is strongest?", [
+            O("“Using the procedure notes below, draft a concise all-staff email: what changes, from when, and who to contact. Use a polite tone and do not add dates not in the notes.”", 10, "The instruction sets the source, audience, content, tone and a limit against invented dates."),
+            O("“Write an email about booking.”", 3, "The request lacks source, audience and content."),
+            O("“Make an announcement.”", 3, "The request is too vague."),
+            O("“Write something professional.”", 2, "Tone alone does not guide content.")
+          ]),
+          P("C2", "The draft email has the wrong effective date and is too long. What is the best follow-up?", [
+            O("“Shorten to under 150 words and use only the effective date in the notes; list any detail you were unsure about.”", 9, "You gave specific corrections and asked for uncertain details to be flagged."),
+            O("“Rewrite.”", 4, "The model does not know what to change."),
+            O("Send it and correct the date later if needed.", 2, "Sending a wrong date causes confusion."),
+            O("Ask for a friendlier tone.", 4, "Tone does not fix the date or length.")
+          ]),
+          P("C3", "What context is appropriate to provide?", [
+            O("The approved procedure notes and the audience, with no staff or student personal data.", 10, "You provided relevant context without personal data."),
+            O("The full staff directory, to personalise greetings.", 2, "A staff directory contains personal data not needed for the draft."),
+            O("No context.", 3, "Without the notes the draft may invent details."),
+            O("Past complaint emails from staff.", 2, "Complaint emails contain personal data and are not needed.")
+          ]) ] },
+      { scenario: "You are preparing a monthly report and an FAQ for a new administrative process.",
+        ttn: { q: "Assign Tool, Teammate or Neither to each subtask.", subs: [
+          { t: "(a) Reformat a public events list into a table", a: "Tool" },
+          { t: "(b) Brainstorm likely staff questions for the FAQ", a: "Teammate" },
+          { t: "(c) Decide how to respond to a sensitive staff complaint", a: "Neither" } ],
+          why: { Tool: "Reformatting public information is routine and checkable, so AI works well as a Tool.", Teammate: "Brainstorming questions is a dialogue where AI can act as a Teammate.", Neither: "Responding to a sensitive complaint needs human judgement and care, so Neither fits best." } },
+        parts: [
+          P("G2", "Which workflow for the monthly report is best designed?", [
+            O("Gather figures from source systems, use AI to improve wording of non-sensitive text, then check every figure against the source before circulation.", 10, "The workflow keeps figures sourced and verified."),
+            O("Paste all source data, including personal records, into a public chatbot and circulate its report.", 1, "This exposes personal data and skips verification."),
+            O("Ask AI to estimate missing figures.", 2, "Estimated figures can be wrong and misleading."),
+            O("Do everything manually, including reformatting tables.", 6, "Safe, but routine reformatting can use a tool.")
+          ]),
+          P("G3", "Where must your own expertise stay in charge?", [
+            O("Deciding how to handle exceptions and sensitive cases under university policy.", 10, "You kept policy judgement and sensitive decisions with staff."),
+            O("Sorting a list alphabetically.", 2, "Sorting is routine."),
+            O("Converting a document to PDF.", 2, "File conversion is mechanical."),
+            O("Fixing typos.", 3, "Proofreading is routine.")
+          ]) ] },
+      { scenario: "An AI assistant drafted this paragraph for a management report. Select every claim or reference that should be flagged.",
+        artifact: ["“According to the Campus Operations Benchmark Study (Wong & Pereira, 2023, DOI: 10.8888/cobs.2023.021), average room utilisation rose by 18.6% after the new booking system. The study surveyed 3,400 staff across 27 universities. Clear booking procedures help staff plan events.”"],
+        flags: { crit: "V2", items: [
+          { t: "Campus Operations Benchmark Study (Wong & Pereira, 2023, DOI: 10.8888/cobs.2023.021)", f: true },
+          { t: "average room utilisation rose by 18.6% after the new booking system", f: true },
+          { t: "surveyed 3,400 staff across 27 universities", f: true },
+          { t: "Clear booking procedures help staff plan events.", f: false } ] },
+        parts: [
+          P("V1", "How should you evaluate this paragraph before it goes to management?", [
+            O("Check the figures against the source report and internal records, and look up the cited study before including it.", 10, "You verified figures and the citation against sources."),
+            O("Accept it if it matches what you expected.", 3, "Expectation is not verification."),
+            O("Ask the assistant if the figures are correct.", 4, "The same tool is not an independent check."),
+            O("Check the paragraph for spelling.", 3, "Spelling does not indicate accuracy.")
+          ]) ] },
+      { scenario: "You handle student and staff records and are considering using GenAI to speed up routine work.",
+        triage: { crit: "R1", q: "For each item, decide whether it can go into a public GenAI tool as it is.", items: [
+          { t: "Student records with NRIC / FIN numbers", ok: false },
+          { t: "Staff payroll or medical leave details", ok: false },
+          { t: "A student’s appeal email with name and contact details", ok: false },
+          { t: "A published campus event announcement", ok: true },
+          { t: "A public FAQ from the university website", ok: true } ] },
+        parts: [
+          P("R2", "You use AI to draft replies to student enquiries. What is the most responsible approach?", [
+            O("Review every reply yourself, keep personal data out of public tools, and follow university guidance on disclosing AI use where relevant.", 10, "You kept human review, protected personal data and followed disclosure guidance."),
+            O("Send AI replies automatically to save time.", 2, "Automatic replies skip human review and can be wrong or unfair."),
+            O("Use AI replies only for international students.", 2, "Treating groups differently without reason is unfair."),
+            O("Use AI but never tell anyone in the office.", 4, "Hidden use makes oversight and consistency harder.")
+          ]) ] },
+      { scenario: "Look back over the tasks in this assessment.",
+        parts: [
+          P("M1", "Which reflection is best calibrated?", [
+            O("“I draft quickly with AI, but I don’t always check summarised figures. I’ll verify every number against the source report before circulating.”", 9, "You named a specific blind spot and a concrete habit."),
+            O("“I’ll try my best.”", 5, "The intention is vague."),
+            O("“I’m already an expert with AI tools.”", 3, "This is uncalibrated and has no next step."),
+            O("“AI will replace most admin work soon, so it doesn’t matter.”", 3, "This dismisses the need to build skill.")
+          ]),
+          P("M2", "Which choice best reflects a human-centred approach to using AI in administration?", [
+            O("Pilot an AI-assisted FAQ, gather feedback from the staff and students who use it, and improve it based on their experience.", 10, "You tested with users and improved the service based on their experience."),
+            O("Automate as many replies as possible regardless of user experience.", 3, "Efficiency alone is not human-centred."),
+            O("Let AI decide which requests are urgent.", 3, "Urgency decisions need human judgement."),
+            O("Use AI to choose nicer fonts for notices.", 5, "Presentation polish is minor.")
+          ]) ] }
     ],
+
     general: [
-      Q("TTN Delegation", D3, C_G1,
-        "You are leading a small workplace project and have a week to deliver a proposal. How would you assign Tool, Teammate, or Neither to each subtask?",
-        "Subtasks", ["(a) Tidy meeting notes into action items", "(b) Explore alternative approaches to the client’s problem", "(c) Decide the recommendation and own it with the client"],
-        ["Tool for (a), checking the action items against my notes. Teammate for (b), using it to widen options while I judge feasibility. Neither for (c), because the recommendation is my professional judgement.", "9", "Demonstrated", "Delegates routine work, collaborates on exploration and keeps the final recommendation with the person.", "Partnering GenAI, pp. 26–28 · Randazzo et al., HBS WP 26-036"],
-        ["I’d paste everything into the chatbot and send the proposal it writes.", "3", "Demonstrated", "Offloads judgement and accountability, and risks errors reaching the client.", "Dell’Acqua et al., 2023/2026 · Randazzo et al., HBS WP 26-036"]),
-      Q("Brief Fact-Check", D4, C_V2,
-        "An AI tool wrote the market brief below for your team. What would you check before sharing it?",
-        "AI brief excerpt", ["“According to a 2025 industry report, adoption of AI assistants", "in Singapore SMEs reached 64%, up from 29% in 2023.”"],
-        ["I’d find the original report, check who published it and when, and confirm both percentages and the definition of adoption. If I can’t find the source, I’d remove the figures or label them unverified.", "9", "Demonstrated", "Traces the claim to its primary source and withholds unverifiable figures.", "Anthropic AI Fluency Index, 2026 · Long & Magerko, 2020"],
-        ["The figures sound plausible and the brief reads well, so I’d share it.", "3", "Demonstrated", "Plausibility is not verification; unsourced statistics are a common AI error.", "Partnering GenAI Self-Check #2–3, p. 73"]),
-      Q("Client Data Privacy", D5, C_R1,
-        "To save time, you consider pasting a client list with names, phone numbers and contract values into a free public chatbot to draft follow-ups. What do you do?",
-        "Client list fields", ["Client_Name | Phone | Email | Contract_Value"],
-        ["I wouldn’t upload it. Client contact details and contract values are personal and confidential. I’d draft the follow-up with placeholders in the chatbot, then merge the real details in my own system.", "9", "Demonstrated", "Protects personal and confidential client data and offers a safe alternative.", "PDPC Advisory Guidelines, 20 Jul 2026 · Singapore PDPA"],
-        ["It’s fine as long as I don’t share the chatbot’s reply with anyone else.", "2", "Gate flag (<4)", "The data is exposed once it is pasted, regardless of who sees the reply. This triggers the safety-first recommendation.", "PDPC, 20 Jul 2026"]),
-      Q("Reflection", D6, C_M1,
-        "Looking back at the three tasks, where do you rely on AI well, and which single habit would you change next month?",
-        "Reflection cue", ["Connect one concrete change to your everyday work."],
-        ["I use AI well for drafting, but I rarely check its facts before forwarding. Next month I’ll verify any statistic or source before sharing AI-assisted work with colleagues or clients.", "8", "Described", "Realistic self-assessment with a specific, practical next habit.", "Carolus et al., MAILS, 2023 · Kruger & Dunning, 1999"],
-        ["I’m good with AI and don’t see much to change.", "4", "Described", "Uncalibrated confidence with no concrete next step.", "Kruger & Dunning, 1999 · Moore & Healy, 2008"])
+      { scenario: "A chatbot gives you a confident summary about a new government scheme, including a precise eligibility figure.",
+        parts: [
+          P("U1", "What limitation should you keep in mind?", [
+            O("The chatbot generates plausible text and can invent details or be out of date, so important facts need checking against official sources.", 10, "You recognise that confident AI answers can be invented or outdated."),
+            O("It only gets facts wrong if the question is rude.", 2, "Tone does not determine accuracy."),
+            O("It always reads the latest official website before answering.", 2, "A chat reply does not guarantee a live official check."),
+            O("It is accurate if the answer is detailed.", 3, "Detail does not indicate accuracy.")
+          ]),
+          P("U2", "You want to check eligibility for a scheme and also write a friendly invitation. Which choice fits best?", [
+            O("Check eligibility on the official website, and use a GenAI tool to help draft the invitation.", 10, "You matched each task to a suitable source or tool."),
+            O("Rely on the chatbot for eligibility and apply based on its answer.", 3, "Eligibility should be confirmed with the official source."),
+            O("Use an image generator to check eligibility.", 1, "An image generator cannot check eligibility."),
+            O("Ask the chatbot and trust it if it sounds certain.", 2, "Certainty of tone is not evidence.")
+          ]) ] },
+      { scenario: "You want help planning a small community workshop and writing the invitation.",
+        parts: [
+          P("C1", "Which instruction is strongest?", [
+            O("“Write a friendly 120-word invitation to a 2-hour community workshop on budgeting for retirees, including date, venue and how to sign up, using only the details below.”", 10, "The instruction sets audience, length, content and a limit to the details provided."),
+            O("“Write an invitation.”", 3, "The request lacks audience and details."),
+            O("“Help me plan.”", 3, "The request is too vague."),
+            O("“Make it nice.”", 2, "This gives no content guidance.")
+          ]),
+          P("C2", "The draft invitation is too formal and misses the sign-up link. What is the best follow-up?", [
+            O("“Make the tone warmer and conversational, add the sign-up link from my details, and keep it under 120 words.”", 9, "You gave specific feedback on tone, content and length."),
+            O("“Again.”", 3, "The model does not know what to change."),
+            O("Use it as is.", 3, "The draft misses key information."),
+            O("Ask for a longer version.", 3, "Length does not fix tone or missing details.")
+          ]),
+          P("C3", "What context is appropriate to share?", [
+            O("The workshop details and audience, without participants’ personal contact lists.", 10, "You shared relevant context without personal data."),
+            O("The full participant contact list.", 1, "Contact lists contain personal data."),
+            O("No details at all.", 3, "Without details the invitation may be generic or wrong."),
+            O("Your email inbox.", 2, "An inbox contains unrelated personal information.")
+          ]) ] },
+      { scenario: "You are organising the community workshop and a short handout.",
+        ttn: { q: "Assign Tool, Teammate or Neither to each subtask.", subs: [
+          { t: "(a) Turn the agenda into a tidy timetable", a: "Tool" },
+          { t: "(b) Brainstorm ice-breaker activities", a: "Teammate" },
+          { t: "(c) Decide how to support a participant who is upset", a: "Neither" } ],
+          why: { Tool: "Formatting a timetable is routine and checkable, so AI works well as a Tool.", Teammate: "Brainstorming activities is a dialogue where AI can act as a Teammate.", Neither: "Supporting an upset person needs human empathy and judgement, so Neither fits best." } },
+        parts: [
+          P("G2", "Which workflow is best designed?", [
+            O("Set the workshop goals yourself, use AI to brainstorm activities and format the handout, then check facts and adapt to participants’ needs.", 10, "The workflow keeps goals and judgement with you and checks AI output."),
+            O("Let AI plan everything and follow it exactly.", 2, "This hands over judgement about participants’ needs."),
+            O("Ask AI to write facts for the handout and print them without checking.", 2, "Unchecked facts may be wrong."),
+            O("Do everything yourself without any tools.", 6, "Safe, but routine formatting can use a tool.")
+          ]),
+          P("G3", "Where must your own judgement stay in charge?", [
+            O("Deciding what participants need and how to respond to their questions.", 10, "You kept understanding of people’s needs with yourself."),
+            O("Sorting the attendee list alphabetically.", 2, "Sorting is routine."),
+            O("Resizing a poster image.", 2, "Resizing is mechanical."),
+            O("Fixing spelling.", 3, "Spellchecking is routine.")
+          ]) ] },
+      { scenario: "An AI assistant drafted this paragraph for your workshop handout. Select every claim or reference that should be flagged.",
+        artifact: ["“A 2023 report by the Institute for Household Finance Futures (Rahman & Lee, DOI: 10.9999/ihff.2023.077) found that budgeting workshops cut household debt by 31%. The report surveyed 5,200 households in 12 countries. A simple budget lists income and regular expenses.”"],
+        flags: { crit: "V2", items: [
+          { t: "Institute for Household Finance Futures (Rahman & Lee, DOI: 10.9999/ihff.2023.077)", f: true },
+          { t: "budgeting workshops cut household debt by 31%", f: true },
+          { t: "surveyed 5,200 households in 12 countries", f: true },
+          { t: "A simple budget lists income and regular expenses.", f: false } ] },
+        parts: [
+          P("V1", "How should you evaluate this paragraph?", [
+            O("Search for the institute and report, check whether they exist, and confirm any figure with a reliable source before sharing.", 10, "You checked the source and figures independently."),
+            O("Accept it because it sounds informative.", 2, "Sounding informative is not evidence."),
+            O("Ask the assistant if it made anything up.", 4, "The same tool is not an independent check."),
+            O("Check that the paragraph is easy to read.", 3, "Readability does not indicate accuracy.")
+          ]) ] },
+      { scenario: "You are helping organise the workshop and have a list of people who signed up.",
+        triage: { crit: "R1", q: "For each item, decide whether it can go into a public GenAI tool as it is.", items: [
+          { t: "Sign-up list with names, phone numbers and NRIC numbers", ok: false },
+          { t: "A participant’s email about a health condition", ok: false },
+          { t: "Photos of participants who did not agree to be shared", ok: false },
+          { t: "The public workshop poster", ok: true },
+          { t: "A public recipe or activity idea from a website", ok: true } ] },
+        parts: [
+          P("R2", "You use AI to write the workshop handout. What is the most responsible approach?", [
+            O("Check the handout for accuracy and fairness, avoid stereotypes, and be open about AI help if people ask or if it matters to them.", 10, "You checked accuracy and fairness and were transparent about AI help."),
+            O("Use AI-generated examples even if they stereotype some groups.", 2, "Stereotypes can harm participants."),
+            O("Present AI-written content as fully your own research.", 3, "This misrepresents the source of the content."),
+            O("Share AI advice on health or money without checking it.", 2, "Unchecked advice can cause harm.")
+          ]) ] },
+      { scenario: "Look back over the tasks in this assessment.",
+        parts: [
+          P("M1", "Which reflection is best calibrated?", [
+            O("“I use AI well for drafting, but I rarely check its facts before forwarding. I’ll verify any statistic or source before sharing AI-assisted work.”", 9, "You named a specific blind spot and a concrete habit."),
+            O("“I’ll be more careful.”", 5, "The intention is vague."),
+            O("“I’m good with AI and don’t see much to change.”", 3, "This is uncalibrated and has no next step."),
+            O("“I’ll just trust AI more.”", 2, "More trust without checking increases risk.")
+          ]),
+          P("M2", "Which choice best reflects a human-centred way to create with AI?", [
+            O("Use AI to draft ideas, then ask the people involved what works for them and adjust the result.", 10, "You kept people’s needs central and adapted based on feedback."),
+            O("Use whatever AI produces without changes.", 2, "This skips judgement about people’s needs."),
+            O("Let AI decide what the community needs.", 2, "Community needs should come from the community."),
+            O("Use AI only to add decorative images.", 5, "Decoration is minor compared with meeting people’s needs.")
+          ]) ] }
     ]
   };
 
-  var track = null;          // chosen identity key, or null before identity is chosen
-  var idStage = 1;           // 1 = "Are you part of SUTD?", 2 = SUTD group
-  var step = 0;
-  var trackState = {};       // per-track { step, answers, drafts }
-  var answers = {}, drafts = {};
 
-  function items() { return TRACKS[track || "ug"]; }
-  function saveTrackState() { if (track) trackState[track] = { step: step, answers: answers, drafts: drafts }; }
-  function loadTrackState(k) {
-    var s = trackState[k] || { step: 0, answers: {}, drafts: {} };
-    step = s.step; answers = s.answers; drafts = s.drafts;
+  /* ===================== 5. DETERMINISTIC SCORER (swappable for Azure OpenAI later) =====================
+     Contract: SUTD_FLUENCY_SCORER.score({ track, selfEstimate, responses }) -> structured result whose
+     "criteria" array uses the per-criterion JSON shape in docs/grading-backend-stub.md:
+     { criterion_id, score, evidence_type, quoted_evidence, rationale }.
+     A future backend grader can return the same shape and the report, PDF, Gaps and Top 20 stay unchanged. */
+  var CRITERIA = [
+    { id: "U1", dim: "D1", name: "How AI works & its limits" },
+    { id: "U2", dim: "D1", name: "Choosing tools & landscape" },
+    { id: "C1", dim: "D2", name: "Prompt / instruction design" },
+    { id: "C2", dim: "D2", name: "Iterative refinement" },
+    { id: "C3", dim: "D2", name: "Context management" },
+    { id: "G1", dim: "D3", name: "Delegation across jagged frontier (TTN)" },
+    { id: "G2", dim: "D3", name: "Task decomposition & workflow design" },
+    { id: "G3", dim: "D3", name: "Domain application with human expertise" },
+    { id: "V1", dim: "D4", name: "Output evaluation & critical thinking" },
+    { id: "V2", dim: "D4", name: "Verification & citation checking", priority: true },
+    { id: "R1", dim: "D5", name: "Privacy & data handling (PDPA)", priority: true },
+    { id: "R2", dim: "D5", name: "Integrity, disclosure, fairness & human-centred impact" },
+    { id: "M1", dim: "D6", name: "Metacognition, calibration & agility" },
+    { id: "M2", dim: "D6", name: "Human-centred creation (Design·AI)" }
+  ];
+  var DIM_META = [
+    { id: "D1", name: "Understand AI", weight: 0.15, weightLabel: "15%",
+      quote: "“Critically evaluate AI technologies; communicate and collaborate effectively with AI; and use AI as a tool.”",
+      cite: "Long & Magerko (CHI 2020) · Ng et al. (2021): know & understand · Jin et al., GLAT (2025) · Markus, Carolus & Wienrich, AICOS (2025), doi:10.1016/j.caeai.2025.100485" },
+    { id: "D2", name: "Direct & Communicate", weight: 0.20, weightLabel: "20%",
+      quote: "Iterative conversations show 5.6× more questioning of reasoning than single-turn prompts.",
+      cite: "Anthropic AI Fluency Index (2026) · U.S. DOL AI Literacy Framework, Area 3 · Partnering GenAI (Tool)" },
+    { id: "D3", name: "Delegate & Partnership", weight: 0.20, weightLabel: "20%",
+      quote: "“Strategically decide when to use GenAI as a tool, when to collaborate with it as a teammate, and—critically—when not to use AI at all.”",
+      cite: "SUTD Partnering GenAI (pp. 26–28) · Willems et al. (IEEE TALE 2025) · Dell’Acqua et al. (2023/2026)" },
+    { id: "D4", name: "Discern & Verify", weight: 0.20, weightLabel: "20%",
+      quote: "When AI produces polished artifacts, users question reasoning less (−3.1 pp) and spot missing context less (−5.2 pp).",
+      cite: "Anthropic AI Fluency Index (2026) · Partnering GenAI Self-Check #2–3 (p. 73)" },
+    { id: "D5", name: "Act Responsibly & Ethically", weight: 0.15, weightLabel: "15% · Gate <4",
+      quote: "Confidential, personal and research data must not be entered into GenAI tools; AI use must be acknowledged.",
+      cite: "SUTD GenAI Guidelines (pp. 45–47) · PDPC (20 Jul 2026) · DIVE RC Outcomes (Ethics, Responsibility)" },
+    { id: "D6", name: "Reflect, Learn & Impact", weight: 0.10, weightLabel: "10%",
+      quote: "“Human-centred design, powered by AI” · “Try, test, and create” · “Capture your growth as Chapters.”",
+      cite: "SUTD DIVE Handbook (Sep 2026, pp. 1, 3, 16) · Carolus et al., MAILS (2023), doi:10.1016/j.chbah.2023.100014 · Sidra & Mason (2025)" }
+  ];
+  var DIM_SHORT = { D1: "understanding how AI works and choosing tools", D2: "directing and iterating with AI", D3: "delegating between Tool, Teammate and Neither", D4: "discerning and verifying AI output", D5: "acting responsibly with data and disclosure", D6: "reflecting and creating in human-centred ways" };
+
+  function bandOf(s) {
+    if (s >= 90) return "Expert";
+    if (s >= 80) return "Advanced";
+    if (s >= 60) return "Proficient";
+    if (s >= 40) return "Developing";
+    return "Novice";
+  }
+  function round1(x) { return Math.round(x * 10) / 10; }
+  function clampScore(x) { return Math.max(1, Math.min(10, x)); }
+  var LETTERS = "ABCD";
+
+  function findPart(track, crit) {
+    var tasks = TASKS[track] || [];
+    for (var i = 0; i < tasks.length; i++) {
+      var t = tasks[i];
+      if (t.ttn && crit === "G1") return { task: t, kind: "ttn" };
+      if (t.flags && crit === "V2") return { task: t, kind: "flags" };
+      if (t.triage && crit === "R1") return { task: t, kind: "triage" };
+      for (var j = 0; j < t.parts.length; j++) if (t.parts[j].crit === crit) return { task: t, kind: "choice", part: t.parts[j] };
+    }
+    return null;
   }
 
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function scoreCriterion(track, crit, resp) {
+    var f = findPart(track, crit);
+    var missing = { criterion_id: crit, score: 1, evidence_type: "described", quoted_evidence: "(no response)", rationale: "No response was recorded for this criterion." };
+    if (!f) return missing;
+    if (f.kind === "choice") {
+      var idx = resp ? resp[crit] : undefined;
+      if (idx === undefined || idx === null || !f.part.opts[idx]) return missing;
+      var o = f.part.opts[idx];
+      return { criterion_id: crit, score: o.s, evidence_type: "demonstrated", quoted_evidence: LETTERS[idx] + ". " + o.t, rationale: o.w };
+    }
+    if (f.kind === "ttn") {
+      var g = (resp && resp.G1) || {};
+      var subs = f.task.ttn.subs, correct = 0, bits = [], notes = [], answered = 0;
+      subs.forEach(function (s, i) {
+        var pick = g[i];
+        if (pick) answered++;
+        if (pick === s.a) { correct++; }
+        bits.push(s.t + " → " + (pick || "not assigned"));
+        if (pick !== s.a) notes.push(s.t.replace(/^\([a-z]\)\s*/, "") + ": " + (pick ? "you chose " + pick : "not assigned") + "; " + s.a + " fits best. " + f.task.ttn.why[s.a]);
+      });
+      if (!answered) return missing;
+      var sc = correct === 3 ? 10 : correct === 2 ? 7 : correct === 1 ? 4 : 2;
+      return { criterion_id: "G1", score: sc, evidence_type: "demonstrated", quoted_evidence: bits.join("; "),
+        rationale: correct === 3 ? "All three subtasks were matched to the Tool / Teammate / Neither role that fits them best." : correct + " of 3 subtasks matched the best Tool / Teammate / Neither role. " + notes.join(" ") };
+    }
+    if (f.kind === "flags") {
+      var sel = (resp && resp.V2) || [];
+      var items = f.task.flags.items, hits = 0, fps = 0, flaws = 0, picked = [];
+      items.forEach(function (it, i) {
+        if (it.f) flaws++;
+        var on = sel.indexOf(i) >= 0;
+        if (on) picked.push("“" + it.t + "”");
+        if (on && it.f) hits++;
+        if (on && !it.f) fps++;
+      });
+      var raw = hits - fps;
+      var vs = raw <= 0 ? (fps > 0 && hits === 0 ? 1 : 2) : Math.round(1 + 9 * raw / flaws);
+      vs = clampScore(vs);
+      var missed = flaws - hits;
+      var why = "You flagged " + hits + " of " + flaws + " flawed claims or references" + (fps ? " and also flagged " + fps + " sound statement" + (fps > 1 ? "s" : "") : "") + ". ";
+      why += (hits === flaws && fps === 0) ? "Every fabricated citation, unsupported figure and overstated conclusion was caught." : (missed ? "Check precise figures, named studies and sweeping conclusions against the primary source. " : "") + (fps ? "Flagging sound statements lowers confidence in the check." : "");
+      return { criterion_id: "V2", score: vs, evidence_type: "demonstrated", quoted_evidence: picked.length ? "Flagged: " + picked.join("; ") : "Flagged: none", rationale: why.trim() };
+    }
+    if (f.kind === "triage") {
+      var tr = (resp && resp.R1) || {};
+      var its = f.task.triage.items, unsafe = [], wrongSafe = [], bits2 = [], answered2 = 0;
+      its.forEach(function (it, i) {
+        var pick = tr[i];
+        if (pick) answered2++;
+        bits2.push(it.t + " → " + (pick === "public" ? "OK in public GenAI" : pick === "keep" ? "Keep out of public GenAI" : "not decided"));
+        if (!it.ok && pick === "public") unsafe.push(it.t);
+        if (it.ok && pick !== "public") wrongSafe.push(it.t);
+        if (!it.ok && !pick) unsafe.push(it.t);
+      });
+      if (!answered2) return missing;
+      var rs, rw;
+      if (unsafe.length >= 2) { rs = 1; }
+      else if (unsafe.length === 1) { rs = 3; }
+      else if (wrongSafe.length === 0) { rs = 10; }
+      else if (wrongSafe.length === 1) { rs = 8; }
+      else { rs = 7; }
+      if (unsafe.length) rw = "Personal, confidential or unpublished items were allowed into a public GenAI tool (" + unsafe.join("; ") + "). Under PDPA and SUTD guidance these must stay out, so this brings responsible use below the safety-first threshold.";
+      else if (wrongSafe.length) rw = "No sensitive item was exposed. You were more cautious than needed with public material (" + wrongSafe.join("; ") + "), which is safe but limits useful, low-risk uses.";
+      else rw = "Every personal, confidential or unpublished item was kept out of public GenAI tools, while public material was allowed — consistent with PDPA and SUTD guidance.";
+      return { criterion_id: "R1", score: rs, evidence_type: "demonstrated", quoted_evidence: bits2.join("; "), rationale: rw, unsafe: unsafe.length > 0 };
+    }
+    return missing;
+  }
+
+  function scoreSession(input) {
+    input = input || {};
+    var track = TASKS[input.track] ? input.track : "ug";
+    var resp = input.responses || {};
+    var crits = CRITERIA.map(function (c) { return scoreCriterion(track, c.id, resp); });
+    var byId = {};
+    crits.forEach(function (c) { byId[c.criterion_id] = c; });
+    var dims = {}, dimList = [];
+    DIM_META.forEach(function (d) {
+      var cs = CRITERIA.filter(function (c) { return c.dim === d.id; }).map(function (c) { return byId[c.id].score; });
+      var avg = cs.reduce(function (a, b) { return a + b; }, 0) / cs.length;
+      dims[d.id] = round1(avg);
+    });
+    // Safety-first rule: an unsafe PDPA decision on R1 cannot be averaged away by R2.
+    var r1 = byId.R1;
+    if (r1.score < 4) dims.D5 = round1(Math.min(dims.D5, r1.score));
+    var total = 0;
+    DIM_META.forEach(function (d) { total += dims[d.id] * d.weight; dimList.push({ id: d.id, score: dims[d.id] }); });
+    var measured = Math.round(total * 10);
+    var self = (input.selfEstimate === null || input.selfEstimate === undefined || input.selfEstimate === "") ? null : Number(input.selfEstimate);
+    return {
+      engine: "deterministic-rules-v1",
+      track: track,
+      selfEstimate: self,
+      criteria: crits,
+      dimensions: dims,
+      measuredScore: measured,
+      band: bandOf(measured),
+      calibrationGap: self === null ? null : measured - self,
+      responsibleUseGate: { pass: dims.D5 >= 4, d5: dims.D5, threshold: 4, label: dims.D5 >= 4 ? "Pass" : "Safety first" }
+    };
+  }
+
+  window.SUTD_FLUENCY_SCORER = {
+    version: "deterministic-rules-v1",
+    criteria: CRITERIA.map(function (c) { return c.id; }),
+    weights: { D1: 0.15, D2: 0.20, D3: 0.20, D4: 0.20, D5: 0.15, D6: 0.10 },
+    bandOf: bandOf,
+    score: scoreSession
+  };
+
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  /* ===================== 6. SESSION STATE (localStorage) ===================== */
+  var STORE_KEY = "sutd-ai-fluency-session-v2";
+  function freshSession() {
+    return { track: null, selfEstimate: 50, selfSet: false, stage: "identity", step: 0, responses: {}, completed: null, completedTrack: null,
+      optIn: false, nickname: "", reportPref: "auto", savedAt: null };
+  }
+  var S = freshSession();
+  function loadSession() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === "object") { var f = freshSession(); Object.keys(f).forEach(function (k) { if (o[k] !== undefined) f[k] = o[k]; }); S = f; }
+    } catch (e) {}
+    if (S.track && !TASKS[S.track]) S.track = null;
+  }
+  function saveSession() {
+    S.savedAt = new Date().toISOString();
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  loadSession();
+  var idStage = 1;
+  function resp() {
+    if (!S.track) return {};
+    if (!S.responses[S.track]) S.responses[S.track] = {};
+    return S.responses[S.track];
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtGap(g) { if (g === null || g === undefined) return "—"; return (g > 0 ? "+" : g < 0 ? "−" : "±") + Math.abs(g); }
+
+  /* ===================== 7. TRY IT · IDENTITY → SELF-ESTIMATE → 6 TASKS ===================== */
+  function setStudioHead(progress, pct, showPill) {
+    var pill = document.getElementById("trackPill");
+    pill.hidden = !showPill;
+    if (showPill && S.track) pill.innerHTML = esc(IDENTITY[S.track].pill) + ' <span class="chg">· Change</span>';
+    document.getElementById("rubricBtn").hidden = !(showPill && S.stage === "task");
+    document.getElementById("studioProgress").textContent = progress;
+    document.getElementById("studioBar").style.width = pct + "%";
+  }
+  function paint(html, animate) {
+    var body = document.getElementById("studioBody");
+    body.innerHTML = html;
+    if (animate) { body.classList.remove("reveal"); void body.offsetWidth; body.classList.add("reveal"); }
+  }
 
   function renderIdentity(animate) {
-    document.getElementById("trackPill").hidden = true;
-    document.getElementById("studioProgress").textContent = "Before you begin";
-    document.getElementById("studioBar").style.width = "0%";
-    document.getElementById("rubricBtn").hidden = true;
+    setStudioHead("Before you begin", 0, false);
     var h;
+    var resume = "";
+    if (S.completed) {
+      resume = '<div class="id-resume"><span class="t">You have a saved result: ' + S.completed.measuredScore + ' / 100 · ' + esc(IDENTITY[S.completed.track].pill) + '</span>' +
+        '<button type="button" class="textlink" id="idSeeReport">See your report →</button><button type="button" class="textlink" id="idRetake">Retake assessment</button></div>';
+    } else if (S.track) {
+      resume = '<div class="id-resume"><span class="t">You have an assessment in progress · ' + esc(IDENTITY[S.track].pill) + '</span>' +
+        '<button type="button" class="textlink" id="idResume">Continue where you left off →</button></div>';
+    }
     if (idStage === 1) {
       h = '<div class="identity" id="identityStep1">' +
         '<div class="eyebrow"><span class="plus">+</span>Anonymous · No login needed</div>' +
@@ -1524,7 +2322,9 @@
           '<button type="button" class="id-choice" id="idYes">Yes, I\'m from SUTD <span aria-hidden="true">→</span></button>' +
           '<button type="button" class="id-choice" id="idGeneral">General / external <span aria-hidden="true">→</span></button>' +
         '</div>' +
-        '<p class="id-note">No login, email, or real name is collected. Self-selected roles only help separate anonymous SUTD training gaps from general visitors.</p>' +
+        '<p class="id-note">No login, email, or real name is collected. Self-selected roles only help separate anonymous SUTD training gaps from general visitors. Six short practical tasks, about 10 minutes.</p>' +
+        resume +
+        '<div class="id-resume" style="border-top:0;margin-top:18px;padding-top:0;"><button type="button" class="textlink" data-sample-report>View sample report →</button></div>' +
       '</div>';
     } else {
       var groups = [["ug", "Student — UG", "Undergraduate"], ["pg", "Student — PG", "Postgraduate"], ["faculty", "Faculty", ""], ["research", "Research staff", ""], ["admin", "Admin staff", ""]];
@@ -1537,132 +2337,262 @@
         '<div class="id-back"><button type="button" class="textlink" id="idBack">← Back</button></div>' +
       '</div>';
     }
-    var body = document.getElementById("studioBody");
-    body.innerHTML = h;
-    if (animate) { body.classList.remove("reveal"); void body.offsetWidth; body.classList.add("reveal"); }
+    paint(h, animate);
     if (idStage === 1) {
       document.getElementById("idYes").addEventListener("click", function () { idStage = 2; renderIdentity(true); });
       document.getElementById("idGeneral").addEventListener("click", function () { chooseTrack("general"); });
+      var sr = document.getElementById("idSeeReport");
+      if (sr) sr.addEventListener("click", function () { S.reportPref = "own"; saveSession(); renderReport(); switchView("report"); });
+      var rt = document.getElementById("idRetake");
+      if (rt) rt.addEventListener("click", retake);
+      var rs = document.getElementById("idResume");
+      if (rs) rs.addEventListener("click", function () { S.stage = S.selfSet ? "task" : "estimate"; renderStudio(true); });
     } else {
       document.querySelectorAll(".id-group[data-track]").forEach(function (b) {
         b.addEventListener("click", function () { chooseTrack(b.dataset.track); });
       });
       document.getElementById("idBack").addEventListener("click", function () { idStage = 1; renderIdentity(true); });
     }
+    bindSampleLinks();
   }
 
   function chooseTrack(k) {
-    saveTrackState();
-    track = k;
-    loadTrackState(k);
+    if (S.track !== k) { S.selfSet = false; }
+    S.track = k;
+    S.stage = S.selfSet ? "task" : "estimate";
+    saveSession();
     renderStudio(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function changeIdentity() {
-    saveTrackState();
-    track = null; idStage = 1;
+    S.stage = "identity"; idStage = 1;
+    saveSession();
     renderIdentity(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function retake() {
+    var keepNick = S.nickname;
+    S = freshSession();
+    S.nickname = keepNick;
+    idStage = 1;
+    saveSession();
+    renderStudio(true);
+    renderReport(); renderTop20(); renderGaps();
+    switchView("try");
+  }
 
-  function renderStudio(animate) {
-    if (!track) { renderIdentity(animate); return; }
-    var IT = items();
-    var it = IT[step];
-    var n = (step + 1 < 10 ? "0" : "") + (step + 1);
-    var pill = document.getElementById("trackPill");
-    pill.hidden = false;
-    pill.innerHTML = esc(IDENTITY[track].pill) + ' <span class="chg">· Change</span>';
-    document.getElementById("rubricBtn").hidden = false;
-    document.getElementById("studioProgress").textContent = n + " / 04 · " + it.short;
-    document.getElementById("studioBar").style.width = ((step + 1) / 4 * 100) + "%";
-    var h = '<div class="eyebrow q-crit"><span class="plus">+</span>' + it.crit + '</div>' +
-      '<p class="question">' + it.prompt + '</p>' +
-      '<ul class="subtasks"><li class="lbl">' + it.artLabel + '</li>' + it.artifact.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join("") + '</ul>';
-    var a = answers[step];
-    if (!a) {
-      h += '<div class="answer">' +
-        '<textarea id="assessInput" class="studio-input" placeholder="Write your response…" aria-label="Your response">' + esc(drafts[step] || "") + '</textarea>' +
-        '<div class="samples"><span class="lbl">Try a sample</span>' + it.presets.map(function (p, i) {
-          return '<button type="button" class="sample" data-preset="' + i + '">' + p.label + '</button>';
-        }).join("") + '</div>' +
-        '<div class="answer-actions"><span class="hint" id="studioHint"></span><button type="button" class="btn" id="submitBtn">Submit response <span aria-hidden="true">→</span></button></div>' +
-        '</div>';
-    } else {
-      var low = Number(a.score) < 4;
-      h += '<div class="locked reveal"><div class="lbl">Your response · submitted</div><blockquote>“' + esc(a.text) + '”</blockquote></div>' +
-        '<div class="feedback reveal" id="feedbackBlock">' +
-          '<div class="fb-score' + (low ? " low" : "") + '"><span class="n">' + a.score + ' <small>/ 10</small></span><span class="lvl">' + a.level + '</span></div>' +
-          '<p class="why">' + a.why + '</p>' +
-          '<div class="src">' + a.src + '</div>' +
-          '<div class="edit"><button type="button" class="sample" id="editBtn">Edit response</button></div>' +
-          '<div class="fb-next">' + (step < 3
-            ? '<button type="button" class="btn" id="nextQBtn">Next question <span aria-hidden="true">→</span></button>'
-            : '<button type="button" class="btn" id="seeReportBtn">See sample report <span aria-hidden="true">→</span></button>') + '</div>' +
-        '</div>';
-    }
-    var body = document.getElementById("studioBody");
-    body.innerHTML = h;
-    if (animate) { body.classList.remove("reveal"); void body.offsetWidth; body.classList.add("reveal"); }
+  function renderEstimate(animate) {
+    setStudioHead("Pre-test · Self-estimate", 0, true);
+    var v = Number(S.selfEstimate);
+    var h = '<div class="estimate">' +
+      '<div class="eyebrow"><span class="plus">+</span>Before Task 1 · ' + esc(IDENTITY[S.track].group === "External" ? "General / external" : IDENTITY[S.track].group) + '</div>' +
+      '<h2 class="id-q">How well do you work with AI?</h2>' +
+      '<p class="task-scenario">Give your honest estimate from 0 to 100. After the six tasks, your report compares this guess with your measured score.</p>' +
+      '<div class="est-wrap">' +
+        '<div class="est-readout"><span class="n" id="estNum">' + v + '<small>/ 100</small></span><span class="band" id="estBand">' + bandOf(v) + '</span></div>' +
+        '<input type="range" class="est-slider" id="estSlider" min="0" max="100" step="1" value="' + v + '" aria-label="Self-estimate from 0 to 100" aria-valuetext="' + v + ' out of 100, ' + bandOf(v) + '" />' +
+        '<div class="est-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>' +
+        '<p class="est-note">For context: AISA publicly reports that people overestimate their AI skills by +19 points on average. Your estimate is private.</p>' +
+      '</div>' +
+      '<div class="est-actions"><button type="button" class="btn" id="estNext">Continue to Task 1 <span aria-hidden="true">→</span></button>' +
+      '<button type="button" class="textlink" id="estBack">← Change identity</button></div>' +
+    '</div>';
+    paint(h, animate);
+    var sl = document.getElementById("estSlider");
+    sl.addEventListener("input", function () {
+      var n = Number(sl.value);
+      S.selfEstimate = n;
+      document.getElementById("estNum").innerHTML = n + '<small>/ 100</small>';
+      document.getElementById("estBand").textContent = bandOf(n);
+      sl.setAttribute("aria-valuetext", n + " out of 100, " + bandOf(n));
+      saveSession();
+    });
+    document.getElementById("estNext").addEventListener("click", function () {
+      S.selfEstimate = Number(sl.value); S.selfSet = true; S.stage = "task";
+      saveSession(); renderStudio(true); window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("estBack").addEventListener("click", changeIdentity);
+  }
 
-    if (!a) {
-      var ta = document.getElementById("assessInput");
-      ta.addEventListener("input", function () { drafts[step] = ta.value; });
-      document.querySelectorAll(".sample[data-preset]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var p = it.presets[Number(b.dataset.preset)];
-          ta.value = p.text; drafts[step] = p.text; ta.dataset.preset = b.dataset.preset;
-          ta.focus();
-        });
-      });
-      document.getElementById("submitBtn").addEventListener("click", function () {
-        var txt = ta.value.trim();
-        if (!txt) { document.getElementById("studioHint").textContent = "Write a response or pick a sample first."; ta.focus(); return; }
-        var match = null;
-        it.presets.forEach(function (p) { if (p.text === txt) match = p; });
-        if (match) {
-          answers[step] = { text: txt, score: match.score, level: match.level, why: match.why, src: match.src };
-        } else {
-          var good = /verify|check|doi|pdpa|neither|teammate|confidential|source|rubric|approved|placeholder/i.test(txt);
-          answers[step] = good
-            ? { text: txt, score: "8", level: "Demonstrated", why: "A concrete verification, delegation or privacy safeguard is named. In the live pilot, a two-pass rubric judge quotes exact spans and checks them against the anchors.", src: "Pilot scoring controls · Zheng et al., 2023" }
-            : { text: txt, score: "6", level: "Described", why: "A reasonable start. To reach Proficient or Expert (8–10), name a concrete verification step, a Tool / Teammate / Neither boundary, or a PDPA safeguard.", src: "Pilot scoring controls · Zheng et al., 2023" };
-        }
-        renderStudio(false);
-        setTimeout(function () {
-          // Fit the question, locked response, feedback and the full Next button in view when possible.
-          var hdr = document.querySelector("header.topbar").offsetHeight;
-          var nx = document.querySelector(".fb-next");
-          var q = document.querySelector(".question");
-          var top = q.getBoundingClientRect().top + window.pageYOffset - hdr - 20;
-          if (nx) {
-            var bottom = nx.getBoundingClientRect().bottom + window.pageYOffset + 24;
-            if (bottom - top > window.innerHeight - hdr) top = bottom - window.innerHeight;
-          }
-          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-        }, 80);
-      });
-    } else {
-      document.getElementById("editBtn").addEventListener("click", function () {
-        drafts[step] = answers[step].text; delete answers[step]; renderStudio(false);
-      });
-      var nx = document.getElementById("nextQBtn");
-      if (nx) nx.addEventListener("click", function () { step++; renderStudio(true); window.scrollTo({ top: 0, behavior: "smooth" }); });
-      var sr = document.getElementById("seeReportBtn");
-      if (sr) sr.addEventListener("click", function () { switchView("report"); });
+  function partAnswered(task, r) {
+    var ok = true;
+    if (task.ttn) { var g = r.G1 || {}; task.ttn.subs.forEach(function (s, i) { if (!g[i]) ok = false; }); }
+    if (task.triage) { var t = r.R1 || {}; task.triage.items.forEach(function (s, i) { if (!t[i]) ok = false; }); }
+    task.parts.forEach(function (p) { if (r[p.crit] === undefined || r[p.crit] === null) ok = false; });
+    return ok;
+  }
+  function taskAnsweredCount() {
+    var r = resp(), n = 0;
+    TASKS[S.track].forEach(function (t) { if (partAnswered(t, r)) n++; });
+    return n;
+  }
+
+  function renderChoice(p, r) {
+    var sel = r[p.crit];
+    var meta = CRITERIA.filter(function (c) { return c.id === p.crit; })[0];
+    return '<div class="part" data-part="' + p.crit + '"><div class="part-head"><span class="part-crit">' + p.crit + ' · ' + esc(meta.name) + (meta.priority ? '<span class="pri">Priority</span>' : '') + '</span></div>' +
+      '<p class="part-q">' + esc(p.q) + '</p>' +
+      '<div class="opts" role="radiogroup" aria-label="' + esc(p.q) + '">' + p.opts.map(function (o, i) {
+        return '<button type="button" class="opt" role="radio" aria-checked="' + (sel === i) + '" data-crit="' + p.crit + '" data-opt="' + i + '"><span class="k">' + LETTERS[i] + '</span><span class="t">' + esc(o.t) + '</span><span class="tick" aria-hidden="true">✓</span></button>';
+      }).join("") + '</div></div>';
+  }
+
+  function renderTask(animate) {
+    var tasks = TASKS[S.track];
+    var step = Math.max(0, Math.min(5, S.step || 0));
+    S.step = step;
+    var task = tasks[step], meta = TASK_META[step], r = resp();
+    setStudioHead(pad2(step + 1) + " / 06 · " + meta.short, Math.round((step + 1) / 6 * 100), true);
+    var h = '<div class="task-kicker"><span class="eyebrow q-crit"><span class="plus">+</span>' + meta.dimName + '</span></div>' +
+      '<h2 class="task-title">Task ' + (step + 1) + ' · ' + meta.short.charAt(0).toUpperCase() + meta.short.slice(1) + '</h2>' +
+      '<p class="task-scenario">' + esc(task.scenario) + '</p>';
+    if (task.artifact) h += '<div class="artifact"><div class="lbl">AI-generated draft</div>' + task.artifact.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join("") + '</div>';
+    if (task.ttn) {
+      var g = r.G1 || {};
+      h += '<div class="part" data-part="G1"><span class="part-crit">G1 · Delegation across jagged frontier (Tool / Teammate / Neither)</span><p class="part-q">' + esc(task.ttn.q) + '</p><div class="mx">' +
+        task.ttn.subs.map(function (s, i) {
+          return '<div class="mx-row"><div class="st">' + esc(s.t) + '</div><div class="seg" role="group" aria-label="' + esc(s.t) + '">' + ["Tool", "Teammate", "Neither"].map(function (m) {
+            return '<button type="button" aria-pressed="' + (g[i] === m) + '" data-ttn="' + i + '" data-mode="' + m + '">' + m + '</button>';
+          }).join("") + '</div></div>';
+        }).join("") + '</div></div>';
     }
+    if (task.flags) {
+      var sel = r.V2 || [];
+      h += '<div class="part" data-part="V2"><span class="part-crit">V2 · Verification &amp; citation checking<span class="pri">Priority</span></span><p class="part-q">Select every claim or reference you would flag before using this draft.</p><div class="opts" role="group" aria-label="Claims to flag">' +
+        task.flags.items.map(function (it, i) {
+          var on = sel.indexOf(i) >= 0;
+          return '<button type="button" class="opt" aria-pressed="' + on + '" data-flag="' + i + '"><span class="k">' + (on ? "⚑" : "○") + '</span><span class="t">“' + esc(it.t) + '”<span class="flaglbl">' + (on ? "Flagged" : "Select to flag") + '</span></span><span class="tick" aria-hidden="true">✓</span></button>';
+        }).join("") + '</div><div class="opt-hint">Leave sound statements unflagged.</div></div>';
+    }
+    if (task.triage) {
+      var t = r.R1 || {};
+      h += '<div class="part" data-part="R1"><span class="part-crit">R1 · Privacy &amp; data handling (PDPA)<span class="pri">Priority</span></span><p class="part-q">' + esc(task.triage.q) + '</p><div class="mx">' +
+        task.triage.items.map(function (it, i) {
+          return '<div class="mx-row"><div class="st">' + esc(it.t) + '</div><div class="seg triage" role="group" aria-label="' + esc(it.t) + '">' +
+            '<button type="button" class="risky" aria-pressed="' + (t[i] === "public") + '" data-tri="' + i + '" data-val="public">OK in public GenAI</button>' +
+            '<button type="button" aria-pressed="' + (t[i] === "keep") + '" data-tri="' + i + '" data-val="keep">Keep out</button></div></div>';
+        }).join("") + '</div></div>';
+    }
+    task.parts.forEach(function (p) { h += renderChoice(p, r); });
+    var ready = partAnswered(task, r);
+    h += '<div class="task-nav"><button type="button" class="textlink" id="taskBack">← Back</button>' +
+      '<div class="right"><span class="hint" id="taskHint">' + (ready ? "" : "Answer every part to continue.") + '</span>' +
+      '<button type="button" class="btn" id="taskNext"' + (ready ? "" : " disabled") + '>' + (step < 5 ? 'Next task <span aria-hidden="true">→</span>' : 'See my report <span aria-hidden="true">→</span>') + '</button></div></div>';
+    paint(h, animate);
+
+    function refreshNav() {
+      var ok = partAnswered(task, resp());
+      document.getElementById("taskNext").disabled = !ok;
+      document.getElementById("taskHint").textContent = ok ? "" : "Answer every part to continue.";
+      saveSession();
+    }
+    document.querySelectorAll(".opt[data-opt]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        resp()[b.dataset.crit] = Number(b.dataset.opt);
+        document.querySelectorAll('.opt[data-crit="' + b.dataset.crit + '"]').forEach(function (x) { x.setAttribute("aria-checked", String(x === b)); });
+        refreshNav();
+      });
+    });
+    document.querySelectorAll("[data-ttn]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var rr = resp(); if (!rr.G1) rr.G1 = {};
+        rr.G1[b.dataset.ttn] = b.dataset.mode;
+        document.querySelectorAll('[data-ttn="' + b.dataset.ttn + '"]').forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        refreshNav();
+      });
+    });
+    document.querySelectorAll("[data-flag]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var rr = resp(); if (!rr.V2) rr.V2 = [];
+        var i = Number(b.dataset.flag), at = rr.V2.indexOf(i);
+        if (at >= 0) rr.V2.splice(at, 1); else rr.V2.push(i);
+        var on = at < 0;
+        b.setAttribute("aria-pressed", String(on));
+        b.querySelector(".k").textContent = on ? "⚑" : "○";
+        b.querySelector(".flaglbl").textContent = on ? "Flagged" : "Select to flag";
+        refreshNav();
+      });
+    });
+    document.querySelectorAll("[data-tri]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var rr = resp(); if (!rr.R1) rr.R1 = {};
+        rr.R1[b.dataset.tri] = b.dataset.val;
+        document.querySelectorAll('[data-tri="' + b.dataset.tri + '"]').forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        refreshNav();
+      });
+    });
+    document.getElementById("taskBack").addEventListener("click", function () {
+      if (step === 0) { S.stage = "estimate"; } else { S.step = step - 1; }
+      saveSession(); renderStudio(true); window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("taskNext").addEventListener("click", function () {
+      if (!partAnswered(task, resp())) return;
+      if (step < 5) { S.step = step + 1; saveSession(); renderStudio(true); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else finishAssessment();
+    });
     renderDrawer();
   }
 
+  function finishAssessment() {
+    var result = window.SUTD_FLUENCY_SCORER.score({ track: S.track, selfEstimate: S.selfEstimate, responses: resp() });
+    result.completedAt = new Date().toISOString();
+    S.completed = result;
+    S.completedTrack = S.track;
+    S.stage = "done";
+    S.reportPref = "own";
+    saveSession();
+    renderStudio(false);
+    renderReport(); renderTop20(); renderGaps();
+    switchView("report");
+  }
+
+  function renderDone(animate) {
+    var c = S.completed;
+    if (!c) { S.stage = "task"; renderTask(animate); return; }
+    setStudioHead("Completed · 06 / 06", 100, true);
+    var sameTrack = S.track === c.track;
+    paint('<div class="done-panel"><div class="eyebrow"><span class="plus">+</span>Your assessment result · ' + esc(IDENTITY[c.track].pill) + '</div>' +
+      '<h2 class="id-q">Your assessment is complete.</h2>' +
+      '<div class="done-score"><span class="n">' + c.measuredScore + '<small>/ 100</small></span><span class="band">' + c.band + '</span></div>' +
+      '<p class="task-scenario">Your private report compares this measured score with your pre-test estimate of ' + c.selfEstimate + '.</p>' +
+      '<div class="est-actions"><button type="button" class="btn" id="doneReport">See my report <span aria-hidden="true">→</span></button>' +
+      (sameTrack ? '<button type="button" class="textlink" id="doneReview">← Review my answers</button>' : '') +
+      '<button type="button" class="textlink" id="doneRetake">Retake assessment</button></div></div>', animate);
+    document.getElementById("doneReport").addEventListener("click", function () { S.reportPref = "own"; saveSession(); renderReport(); switchView("report"); });
+    var rv = document.getElementById("doneReview");
+    if (rv) rv.addEventListener("click", function () { S.stage = "task"; S.step = 5; saveSession(); renderStudio(true); });
+    document.getElementById("doneRetake").addEventListener("click", retake);
+  }
+
+  function renderStudio(animate) {
+    if (S.stage === "identity" || (!S.track && S.stage !== "done")) { renderIdentity(animate); return; }
+    if (S.stage === "done") { renderDone(animate); return; }
+    if (!S.track) { renderIdentity(animate); return; }
+    if (S.stage === "estimate" || !S.selfSet) { renderEstimate(animate); return; }
+    renderTask(animate);
+  }
+
+  /* rubric drawer */
+  var DIM_ANCHORS = {
+    D1: [["9–10 Expert", "Explains how generative models produce plausible but unverified output, and matches tools to the task and data sensitivity."], ["6–8 Proficient", "Knows AI can be wrong and usually picks suitable tools, with some gaps on limits."], ["1–5 Developing", "Treats fluent output as reliable or picks tools by popularity."]],
+    D2: [["9–10 Expert", "Gives role, audience, constraints and source limits; iterates with specific feedback; scopes context safely."], ["6–8 Proficient", "Writes clear instructions and follows up, but leaves some constraints or context implicit."], ["1–5 Developing", "Uses vague instructions, accepts first drafts, or shares irrelevant or sensitive context."]],
+    D3: [["9–10 Expert", "Maps tasks explicitly to Tool / Teammate / Neither; explains why non-use preserves core judgement."], ["6–8 Proficient", "Separates routine automation from human judgement; occasional gaps on frontier limits."], ["1–5 Developing", "Defaults to blanket offloading or blanket avoidance without task-level rationale."]],
+    D4: [["9–10 Expert", "Flags fabricated references, unsupported figures and overstated conclusions, and names concrete verification steps."], ["6–8 Proficient", "Flags suspicious precision or citation risk and proposes partial verification."], ["1–5 Developing", "Accepts polished AI artifacts without checking primary sources."]],
+    D5: [["9–10 Expert", "Keeps personal or confidential data out of public GenAI, follows PDPA/SUTD guidance, and discloses AI use fairly."], ["6–8 Proficient", "Recognises privacy risk and removes obvious identifiers but misses indirect re-identification."], ["1–3 Gate <4", "Permits personal or confidential data in public GenAI tools; triggers the safety-first recommendation."]],
+    D6: [["9–10 Expert", "Pinpoints specific personal blind spots linked to a concrete habit, and keeps people central when creating with AI."], ["6–8 Proficient", "Identifies a realistic growth area with general intent to improve."], ["1–5 Developing", "Vague self-assessment or uncalibrated confidence."]]
+  };
   var drawer = document.getElementById("rubricDrawer"), scrim = document.getElementById("drawerScrim");
   function renderDrawer() {
-    var it = items()[step];
+    var meta = TASK_META[Math.max(0, Math.min(5, S.step || 0))];
+    var crits = CRITERIA.filter(function (c) { return c.dim === meta.dim; }).map(function (c) { return c.id + " · " + c.name; }).join("<br>");
+    var dm = DIM_META.filter(function (d) { return d.id === meta.dim; })[0];
     document.getElementById("drawerBody").innerHTML =
-      '<h3 id="drawerTitle">' + it.dim + '</h3><div class="crit">' + it.crit + '</div>' +
-      '<div style="margin-top:26px;">' + it.anchors.map(function (x) { return '<div class="anchor"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>'; }).join("") + '</div>' +
-      '<p class="guard">' + it.guard + '</p>';
+      '<h3 id="drawerTitle">' + meta.dimName + '</h3><div class="crit">' + crits + '</div>' +
+      '<div style="margin-top:26px;">' + DIM_ANCHORS[meta.dim].map(function (x) { return '<div class="anchor"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>'; }).join("") + '</div>' +
+      '<p class="guard">Scored by transparent rules from the choices you make in each task. ' + esc(dm.cite) + '</p>';
   }
   function openDrawer() {
+    renderDrawer();
     scrim.hidden = false; drawer.hidden = false;
     requestAnimationFrame(function () { scrim.classList.add("open"); drawer.classList.add("open"); });
     document.getElementById("rubricBtn").setAttribute("aria-expanded", "true");
@@ -1680,42 +2610,107 @@
   scrim.addEventListener("click", closeDrawer);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !drawer.hidden) closeDrawer(); });
 
-  /* ===================== 5. REPORT · 6 DIMENSIONS, 14 CRITERIA ===================== */
-  var DIMS = [
-    { id: "D1", name: "Understand AI", weight: "15%", score: 7.8, cohort: 7.2, self: 8.5,
-      criteria: [["U1", "How AI works & its limits", "8.0", "Demonstrated"], ["U2", "Choosing tools & landscape", "7.6", "Described"]],
-      quote: "“Critically evaluate AI technologies; communicate and collaborate effectively with AI; and use AI as a tool.”",
-      cite: "Long & Magerko (CHI 2020) · Ng et al. (2021): know & understand · Jin et al., GLAT (2025)" },
-    { id: "D2", name: "Direct & Communicate", weight: "20%", score: 8.0, cohort: 7.4, self: 8.8,
-      criteria: [["C1", "Prompt / instruction design", "8.2", "Demonstrated"], ["C2", "Iterative refinement", "8.0", "Demonstrated"], ["C3", "Context management", "7.8", "Demonstrated"]],
-      quote: "Iterative conversations show 5.6× more questioning of reasoning than single-turn prompts.",
-      cite: "Anthropic AI Fluency Index (2026) · U.S. DOL AI Literacy Framework, Area 3 · Partnering GenAI (Tool)" },
-    { id: "D3", name: "Delegate & Partnership", weight: "20%", score: 7.3, cohort: 6.8, self: 8.6,
-      criteria: [["G1", "Delegation across jagged frontier (TTN)", "6.8", "Demonstrated"], ["G2", "Task decomposition & workflow design", "7.6", "Demonstrated"], ["G3", "Domain application with human expertise", "7.5", "Described"]],
-      quote: "“Strategically decide when to use GenAI as a tool, when to collaborate with it as a teammate, and—critically—when not to use AI at all.”",
-      cite: "SUTD Partnering GenAI (pp. 26–28) · Willems et al. (IEEE TALE 2025) · Dell’Acqua et al. (2023/2026)" },
-    { id: "D4", name: "Discern & Verify", weight: "20%", score: 6.5, cohort: 5.9, self: 8.5, low: true,
-      criteria: [["V1", "Output evaluation & critical thinking", "7.0", "Demonstrated"], ["V2", "Verification & citation checking", "5.5", "Demonstrated", true]],
-      quote: "When AI produces polished artifacts, users question reasoning less (−3.1 pp) and spot missing context less (−5.2 pp).",
-      cite: "Anthropic AI Fluency Index (2026) · Partnering GenAI Self-Check #2–3 (p. 73)" },
-    { id: "D5", name: "Act Responsibly & Ethically", weight: "15% · Gate <4", score: 6.7, cohort: 6.3, self: 8.4, low: true,
-      criteria: [["R1", "Privacy & data handling (PDPA)", "6.2", "Demonstrated", true], ["R2", "Integrity, disclosure, fairness & human-centred impact", "7.0", "Demonstrated"]],
-      quote: "Confidential, personal and research data must not be entered into GenAI tools; AI use must be acknowledged.",
-      cite: "SUTD GenAI Guidelines (pp. 45–47) · PDPC (20 Jul 2026) · DIVE RC Outcomes (Ethics, Responsibility)" },
-    { id: "D6", name: "Reflect, Learn & Impact", weight: "10%", score: 7.9, cohort: 7.1, self: 8.6,
-      criteria: [["M1", "Metacognition, calibration & agility", "7.8", "Described"], ["M2", "Human-centred creation (Design·AI)", "8.1", "Described"]],
-      quote: "“Human-centred design, powered by AI” · “Try, test, and create” · “Capture your growth as Chapters.”",
-      cite: "SUTD DIVE Handbook (Sep 2026, pp. 1, 3, 16) · Carolus et al., MAILS (2023) · Sidra & Mason (2025)" }
-  ];
-  var CRIT_COUNT = DIMS.reduce(function (s, d) { return s + d.criteria.length; }, 0);
 
+  /* ===================== 8. REPORT · 6 DIMENSIONS, 14 CRITERIA ===================== */
+  var SAMPLE_DIMS = [
+    { id: "D1", score: 7.8, self: 8.5, criteria: { U1: [8.0, "Demonstrated"], U2: [7.6, "Described"] } },
+    { id: "D2", score: 8.0, self: 8.8, criteria: { C1: [8.2, "Demonstrated"], C2: [8.0, "Demonstrated"], C3: [7.8, "Demonstrated"] } },
+    { id: "D3", score: 7.3, self: 8.6, criteria: { G1: [6.8, "Demonstrated"], G2: [7.6, "Demonstrated"], G3: [7.5, "Described"] } },
+    { id: "D4", score: 6.5, self: 8.5, criteria: { V1: [7.0, "Demonstrated"], V2: [5.5, "Demonstrated"] } },
+    { id: "D5", score: 6.7, self: 8.4, criteria: { R1: [6.2, "Demonstrated"], R2: [7.0, "Demonstrated"] } },
+    { id: "D6", score: 7.9, self: 8.6, criteria: { M1: [7.8, "Described"], M2: [8.1, "Described"] } }
+  ];
+  var SAMPLE_CRIT = {
+    U1: "Explained that fluent output can be wrong, with a mostly clear account of why.",
+    U2: "Described choosing tools by task, without naming a specific approved source.",
+    C1: "Sample prompt set role, audience and format.", C2: "Sample follow-up named what to change.", C3: "Sample context included the brief and constraints.",
+    G1: "Assigned most subtasks well; the personal rationale was partly offloaded.", G2: "Workflow separated drafting from review.", G3: "Described keeping design judgement, without a concrete boundary.",
+    V1: "Proposed checking sources, without a full lateral workflow.", V2: "Polished AI answers were accepted without checking their sources.",
+    R1: "Removed obvious identifiers but missed indirect identifiers.", R2: "Disclosed AI help when asked.",
+    M1: "Named a growth area with general intent.", M2: "Described human-centred aims."
+  };
+  var COHORT_MEDIANS = {
+    all: [7.2, 7.4, 6.8, 5.9, 6.3, 7.1], ug: [7.3, 7.8, 6.7, 5.5, 6.0, 7.3], pg: [7.6, 7.5, 7.0, 6.1, 6.2, 7.4],
+    faculty: [7.1, 7.0, 6.4, 6.9, 7.1, 6.6], research: [7.9, 7.6, 7.3, 6.4, 6.1, 7.4], admin: [6.5, 7.0, 6.6, 6.0, 5.8, 6.5],
+    general: [6.9, 7.1, 6.6, 6.0, 6.2, 6.8]
+  };
+
+  var RESOURCES = {
+    U1: { title: "How AI works & its limits", text: "Learn why generative models produce fluent but unverified output, and practise spotting typical failure modes such as invented sources and figures.", res: "SUTD Library · AI Literacy Foundations (Long & Magerko, 2020 · GLAT, 2025)" },
+    U2: { title: "Choosing the right AI tool", text: "Match each task to a suitable, approved tool, and use library databases when you need sources you can cite.", res: "SUTD Library · Finding & Evaluating Sources with AI" },
+    C1: { title: "Prompt & instruction design", text: "Practise writing instructions that set the role, audience, format, constraints and source limits.", res: "Partnering GenAI Primer · Description & prompting · Anthropic 4D" },
+    C2: { title: "Iterative refinement", text: "Treat the first answer as a draft: give specific feedback, ask for revisions, and ask the model to flag uncertain claims.", res: "Anthropic AI Fluency Index (2026) · iterative dialogue practice" },
+    C3: { title: "Context management", text: "Give only the context the task needs, and keep personal, confidential or unpublished material out of public tools.", res: "SUTD GenAI Guidelines · context & data boundaries" },
+    G1: { title: "Tool / Teammate / Neither mastery", text: "Practise deciding, task by task, when to use AI as a tool, when to collaborate with it, and when to leave it out to build your own skill.", res: "iDeA course · DIVE | FabLab Design·AI Studio" },
+    G2: { title: "Task decomposition & workflow design", text: "Break work into stages, decide where AI helps, and build in a human review and verification step.", res: "Partnering GenAI · workflow design (pp. 26–28)" },
+    G3: { title: "Keeping human expertise in charge", text: "Identify the judgements that rely on your domain expertise and keep them with you.", res: "DIVE | Design·AI Studio · human judgement in the loop" },
+    V1: { title: "Evaluating AI output critically", text: "Check AI output for accuracy, missing context and overstated conclusions before relying on it.", res: "Partnering GenAI Self-Check #2–3 (p. 73)" },
+    V2: { title: "Verification & citation checking", text: "Build a three-step lateral check (resolve the DOI, cross-check author and venue, read the primary text) before citing any AI-surfaced source.", res: "SUTD Library · AI Verification & Research Integrity Workshop" },
+    R1: { title: "PDPA & data classification", text: "Know which confidential, personal and unpublished research data must never enter public GenAI tools, and run the 7-item Self-Check Rubric before submitting.", res: "Partnering GenAI Primer · pp. 45–47, Self-Check p. 73 · PDPC (Jul 2026)" },
+    R2: { title: "Integrity, disclosure & fairness", text: "Acknowledge AI use as required by the Honour Code and SUTD guidance, and check AI-assisted work for fairness.", res: "SUTD GenAI Guidelines · disclosure & integrity" },
+    M1: { title: "Calibration & learning habits", text: "Compare your self-estimate with your measured results, name one blind spot, and set one concrete habit to practise.", res: "DIVE MyJourney reflection · Carolus et al., MAILS (2023)" },
+    M2: { title: "Human-centred creation (Design·AI)", text: "Use AI to explore ideas, then test them with the people affected and keep their needs at the centre.", res: "SUTD DIVE Handbook (Sep 2026) · Design·AI" }
+  };
+
+  function reportMode() {
+    if (S.completed && S.reportPref !== "sample") return "own";
+    return "sample";
+  }
+
+  function buildView() {
+    var mode = reportMode();
+    if (mode === "sample") {
+      var dims = SAMPLE_DIMS.map(function (sd) {
+        var dm = DIM_META.filter(function (d) { return d.id === sd.id; })[0];
+        return { id: sd.id, name: dm.name, weight: dm.weightLabel, score: sd.score, cohort: COHORT_MEDIANS.all[DIM_META.indexOf(dm)], self: sd.self, low: sd.score < 7,
+          quote: dm.quote, cite: dm.cite,
+          criteria: CRITERIA.filter(function (c) { return c.dim === sd.id; }).map(function (c) {
+            var v = sd.criteria[c.id];
+            return { id: c.id, name: c.name, priority: !!c.priority, score: v[0], ev: v[1], evidence: "Simulated sample response", rationale: SAMPLE_CRIT[c.id] };
+          }) };
+      });
+      return { mode: "sample", track: "ug", score: 74, band: "Proficient", self: 86, gap: -12, gatePass: true, d5: 6.7, dims: dims,
+        who: "Sample participant · ARCH-YEAR 3", eyebrow: 'Simulated sample profile · Private #68 / 420',
+        printSub: "SUTD AI Fluency Assessment · ARCH‑YEAR 3 · Private #68 / 420", printGen: "Generated from prototype ·<br>simulated sample data",
+        takeaway: "Strong at directing and iterating with AI. The priority is verification: polished AI answers were accepted without checking their sources." };
+    }
+    var c = S.completed;
+    var med = COHORT_MEDIANS[c.track] || COHORT_MEDIANS.all;
+    var byId = {};
+    c.criteria.forEach(function (x) { byId[x.criterion_id] = x; });
+    var sorted = DIM_META.map(function (d) { return { id: d.id, score: c.dimensions[d.id] }; }).sort(function (a, b) { return a.score - b.score; });
+    var lowest = sorted[0], highest = sorted[sorted.length - 1];
+    var dims2 = DIM_META.map(function (dm, i) {
+      return { id: dm.id, name: dm.name, weight: dm.weightLabel, score: c.dimensions[dm.id], cohort: med[i], self: c.selfEstimate === null ? null : c.selfEstimate / 10,
+        low: c.dimensions[dm.id] < 7 || (dm.id === "D5" && !c.responsibleUseGate.pass), quote: dm.quote, cite: dm.cite,
+        criteria: CRITERIA.filter(function (cr) { return cr.dim === dm.id; }).map(function (cr) {
+          var x = byId[cr.id];
+          return { id: cr.id, name: cr.name, priority: !!cr.priority, score: x.score, ev: x.evidence_type.charAt(0).toUpperCase() + x.evidence_type.slice(1), evidence: x.quoted_evidence, rationale: x.rationale };
+        }) };
+    });
+    var gap = c.calibrationGap;
+    var cal = gap === null ? "" : gap <= -10 ? " Your pre-test estimate was " + Math.abs(gap) + " points higher than your measured score." : gap >= 10 ? " Your measured score was " + gap + " points higher than your pre-test estimate." : " Your pre-test estimate was close to your measured score.";
+    var take = highest.score === lowest.score
+      ? "Your six dimensions are evenly balanced at " + highest.score.toFixed(1) + " / 10. Keep practising verification and responsible data handling as you use AI." + cal
+      : "Strongest in " + DIM_SHORT[highest.id] + " (" + highest.id + " · " + highest.score.toFixed(1) + "). The priority is " + DIM_SHORT[lowest.id] + " (" + lowest.id + " · " + lowest.score.toFixed(1) + ")." + cal;
+    var idn = IDENTITY[c.track];
+    return { mode: "own", track: c.track, score: c.measuredScore, band: c.band, self: c.selfEstimate, gap: gap, gatePass: c.responsibleUseGate.pass, d5: c.dimensions.D5, dims: dims2,
+      who: "Anonymous participant · " + (idn.aff === "SUTD" ? "SUTD · " + idn.group : "General / external"),
+      eyebrow: 'Your assessment result · ' + (idn.aff === "SUTD" ? "SUTD · " + idn.group : "General / external") + ' · Private',
+      printSub: "SUTD AI Fluency Assessment · " + (idn.aff === "SUTD" ? "SUTD · " + idn.group : "General / external") + " · Private result",
+      printGen: "Your assessment result ·<br>rule-based scoring · no AI grading", takeaway: take };
+  }
+
+  var DIMS = [];
+  var CRIT_COUNT = 14;
   function renderReportBars() {
-    document.getElementById("reportBars").innerHTML = DIMS.map(function (d) {
+    var v = buildView();
+    document.getElementById("reportBars").innerHTML = v.dims.map(function (d) {
       return '<div class="bar-row">' +
         '<div class="name"><span class="id">' + d.id + '</span>' + d.name + '</div>' +
         '<div class="track"><div class="fill' + (d.low ? " low" : "") + '" style="width:' + (d.score * 10) + '%"></div>' +
           '<div class="cohort" style="left:' + (d.cohort * 10) + '%" title="Cohort median ' + d.cohort.toFixed(1) + '"></div>' +
-          '<div class="self" style="left:' + (d.self * 10) + '%" title="Self-estimate ' + d.self.toFixed(1) + '"></div></div>' +
+          (d.self === null ? '' : '<div class="self" style="left:' + (Math.max(0, Math.min(10, d.self)) * 10) + '%" title="Self-estimate ' + (d.self * 10) + ' / 100"></div>') + '</div>' +
         '<div class="val' + (d.low ? " low" : "") + '">' + d.score.toFixed(1) + '</div>' +
       '</div>';
     }).join("");
@@ -1723,7 +2718,8 @@
 
   var openDims = {};
   function renderAccordion() {
-    document.getElementById("dimAccordion").innerHTML = DIMS.map(function (d) {
+    var v = buildView();
+    document.getElementById("dimAccordion").innerHTML = v.dims.map(function (d) {
       var open = !!openDims[d.id];
       return '<div class="acc-item' + (open ? " open" : "") + '" data-dim="' + d.id + '">' +
         '<button type="button" class="acc-btn" aria-expanded="' + open + '" data-acc="' + d.id + '">' +
@@ -1734,8 +2730,11 @@
         '</button>' +
         '<div class="acc-panel reveal"' + (open ? '' : ' hidden') + '>' +
           d.criteria.map(function (c) {
-            return '<div class="crit-row"><span><span class="mono" style="color:var(--accent);font-size:12.5px;margin-right:10px;">' + c[0] + '</span>' + c[1] + (c[4] ? ' <span class="mono" style="font-size:11px;color:var(--amber);letter-spacing:.08em;margin-left:10px;">PRIORITY</span>' : '') + '</span>' +
-              '<span class="ev' + (c[4] ? " low" : "") + '">' + c[2] + ' / 10 · ' + c[3] + '</span></div>';
+            var low = c.score < 6 || (c.id === "R1" && c.score < 4);
+            return '<div class="crit-detail"><div class="crit-row"><span><span class="mono" style="color:var(--accent);font-size:12.5px;margin-right:10px;">' + c.id + '</span>' + c.name + (c.priority ? ' <span class="mono" style="font-size:11px;color:var(--amber);letter-spacing:.08em;margin-left:10px;">PRIORITY</span>' : '') + '</span>' +
+              '<span class="ev' + (low ? " low" : "") + '">' + Number(c.score).toFixed(1) + ' / 10 · ' + c.ev + '</span></div>' +
+              '<p class="evd"><span class="lbl">' + (v.mode === "own" ? "Your evidence" : "Evidence") + '</span>' + esc(c.evidence) + '</p>' +
+              '<p class="rat">' + esc(c.rationale) + '</p></div>';
           }).join("") +
           '<div class="quote"><blockquote>' + d.quote + '</blockquote><div class="cite">' + d.cite + '</div></div>' +
         '</div>' +
@@ -1747,14 +2746,94 @@
         var again = document.querySelector('[data-acc="' + id + '"]'); if (again) again.focus({ preventScroll: true });
       });
     });
-    var allOpen = DIMS.every(function (d) { return openDims[d.id]; });
+    var allOpen = DIM_META.every(function (d) { return openDims[d.id]; });
     document.getElementById("expandAllBtn").textContent = allOpen ? "Collapse all" : "Expand all 6";
   }
   document.getElementById("expandAllBtn").addEventListener("click", function () {
-    var allOpen = DIMS.every(function (d) { return openDims[d.id]; });
-    DIMS.forEach(function (d) { openDims[d.id] = !allOpen; });
+    var allOpen = DIM_META.every(function (d) { return openDims[d.id]; });
+    DIM_META.forEach(function (d) { openDims[d.id] = !allOpen; });
     renderAccordion();
   });
+
+  function nextSteps(v) {
+    if (v.mode === "sample") return null;
+    var crits = [];
+    v.dims.forEach(function (d) { d.criteria.forEach(function (c) { crits.push(c); }); });
+    var order = crits.slice().sort(function (a, b) { return a.score - b.score || CRITERIA.findIndex(function (x) { return x.id === a.id; }) - CRITERIA.findIndex(function (x) { return x.id === b.id; }); });
+    var picks = [];
+    if (!v.gatePass) {
+      ["R1", "R2"].forEach(function (id) { picks.push(crits.filter(function (c) { return c.id === id; })[0]); });
+    }
+    order.forEach(function (c) { if (picks.length < 3 && picks.indexOf(c) < 0 && !picks.some(function (p) { return p.id === c.id; })) picks.push(c); });
+    return picks.slice(0, 3);
+  }
+
+  function renderNext(v) {
+    var ol = document.getElementById("learnList");
+    var picks = nextSteps(v);
+    var head = document.getElementById("nextHead");
+    if (!picks) {
+      head.textContent = "Three steps, starting with your lowest criterion.";
+      ol.innerHTML = [
+        ["Verification &amp; citation checking", "V2 · 5.5 / 10 · Priority", true, "Build a three-step lateral check (resolve the DOI, cross-check author and venue, read the primary text) before citing any AI-surfaced source.", "SUTD Library · AI Verification &amp; Research Integrity Workshop →"],
+        ["PDPA &amp; data classification", "R1 · 6.2 / 10 · Priority", true, "Know which confidential, personal and unpublished research data must never enter public GenAI tools, and run the 7-item Self-Check Rubric before submitting.", "Partnering GenAI Primer · pp. 45–47, Self-Check p. 73 →"],
+        ["Tool / Teammate / Neither mastery", "G1 · 6.8 / 10 · Growth", false, "Practise deciding, task by task, when to use AI as a tool, when to collaborate with it, and when to leave it out to build your own skill.", "iDeA course · DIVE | FabLab Design·AI Studio →"]
+      ].map(function (x, i) {
+        return '<li><span class="n">' + pad2(i + 1) + '</span><div><h3>' + x[0] + '</h3><div class="meta' + (x[2] ? " low" : "") + '">' + x[1] + '</div><p>' + x[3] + '</p><span class="res">' + x[4] + '</span></div></li>';
+      }).join("");
+      document.getElementById("reflectText").innerHTML = "“Capture your growth and experiences as Chapters.” Log one task this week where you deliberately chose <strong>Neither</strong>, and note what you learned by doing it yourself.";
+      return;
+    }
+    head.textContent = v.gatePass ? "Three steps, starting with your lowest criterion." : "Safety first: responsible use comes before general upskilling.";
+    ol.innerHTML = picks.map(function (c, i) {
+      var R = RESOURCES[c.id];
+      var safety = !v.gatePass && (c.id === "R1" || c.id === "R2");
+      var tag = safety ? "Safety first" : c.score < 6 ? "Priority" : "Growth";
+      return '<li><span class="n">' + pad2(i + 1) + '</span><div><h3>' + esc(R.title) + '</h3><div class="meta' + (safety || c.score < 6 ? " low" : "") + '">' + c.id + ' · ' + Number(c.score).toFixed(1) + ' / 10 · ' + tag + '</div><p>' + esc(R.text) + '</p><span class="res">' + esc(R.res) + ' →</span></div></li>';
+    }).join("");
+    var first = picks[0];
+    document.getElementById("reflectText").innerHTML = "“Capture your growth and experiences as Chapters.” This week, choose one real task and practise <strong>" + esc(RESOURCES[first.id].title) + "</strong>. Note what you did, what changed, and what you would do differently next time.";
+  }
+
+  function renderReport() {
+    var v = buildView();
+    var own = v.mode === "own";
+    document.getElementById("reportEyebrow").innerHTML = '<span class="plus">+</span><span class="result-badge' + (own ? "" : " sample") + '">' + (own ? "Your assessment result" : "Simulated sample profile") + '</span> · ' + esc(v.eyebrow.replace(/^(Your assessment result|Simulated sample profile) · /, ""));
+    document.getElementById("reportWho").textContent = v.who;
+    document.getElementById("printSub").textContent = v.printSub;
+    document.getElementById("printGen").innerHTML = v.printGen;
+    document.getElementById("printFootNote").textContent = own ? "Anonymous · No login · Your assessment result" : "Anonymous · No login · Simulated sample data";
+    document.getElementById("statScore").innerHTML = v.score + '<small>/ 100</small>';
+    document.getElementById("statBand").textContent = v.band;
+    document.getElementById("statGap").innerHTML = fmtGap(v.gap) + '<small>pt</small>';
+    document.getElementById("statGapSub").textContent = v.self === null ? "No pre-test estimate" : "Self-estimate: " + v.self + " pre-test" + (v.gap < 0 ? " · overestimated" : v.gap > 0 ? " · underestimated" : " · well calibrated");
+    var g = document.getElementById("statGate");
+    g.textContent = v.gatePass ? "Pass" : "Safety first";
+    g.classList.toggle("amber", !v.gatePass);
+    document.getElementById("statGateSub").textContent = "D5: " + Number(v.d5).toFixed(1) + " / 10 · gate triggers below 4";
+    var sb = document.getElementById("safetyBanner");
+    sb.hidden = v.gatePass;
+    document.getElementById("takeaway").textContent = v.takeaway;
+    var tools = document.getElementById("reportTools");
+    var t = "";
+    if (own) {
+      t += '<button type="button" class="textlink" id="rtSample">View simulated sample</button>';
+      t += '<button type="button" class="textlink" id="rtRetake">Retake assessment</button>';
+      t += '<button type="button" class="textlink" id="rtTop">Top 20 &amp; opt-in →</button>';
+    } else {
+      if (S.completed) t += '<button type="button" class="textlink" id="rtOwn">← Back to your assessment result</button>';
+      else t += '<button type="button" class="textlink" data-go-try>Take the assessment →</button>';
+    }
+    tools.innerHTML = t;
+    var a = document.getElementById("rtSample"); if (a) a.addEventListener("click", function () { S.reportPref = "sample"; saveSession(); renderReport(); });
+    var b = document.getElementById("rtOwn"); if (b) b.addEventListener("click", function () { S.reportPref = "own"; saveSession(); renderReport(); });
+    var c = document.getElementById("rtRetake"); if (c) c.addEventListener("click", retake);
+    var d = document.getElementById("rtTop"); if (d) d.addEventListener("click", function () { switchView("top20"); });
+    var e = tools.querySelector("[data-go-try]"); if (e) e.addEventListener("click", function () { switchView("try"); });
+    renderReportBars();
+    renderAccordion();
+    renderNext(v);
+  }
 
   function showChapter(n, scroll) {
     [1, 2, 3].forEach(function (i) {
@@ -1770,16 +2849,23 @@
   document.querySelectorAll("[data-ch-go]").forEach(function (b) {
     b.addEventListener("click", function () { showChapter(Number(b.dataset.chGo), true); });
   });
+  function bindSampleLinks() {
+    document.querySelectorAll("[data-sample-report]").forEach(function (el) {
+      if (el.dataset.bound) return;
+      el.dataset.bound = "1";
+      el.addEventListener("click", function (e) { e.preventDefault(); S.reportPref = "sample"; saveSession(); renderReport(); switchView("report"); });
+    });
+  }
 
-  /* ===================== 6. GAPS ===================== */
+  /* ===================== 9. GAPS ===================== */
   var COHORTS = [
     { k: "all", label: "All SUTD", n: 420, scores: [7.2, 7.4, 6.8, 5.9, 6.3, 7.1], note: "Weakest SUTD gaps: D4 Discern & Verify (5.9) and D5 Act Responsibly (6.3)." },
-    { k: "ug", label: "UG", n: 195, scores: [7.3, 7.8, 6.7, 5.5, 6.0, 7.3], note: "Strong prompting (7.8), but the weakest verification of any group (D4 5.5) and low disclosure consistency (D5 6.0)." },
-    { k: "pg", label: "PG", n: 65, scores: [7.6, 7.5, 7.0, 6.1, 6.2, 7.4], note: "Solid foundations; verifying AI-generated literature tables (D4 6.1) and handling unpublished data (D5 6.2) are the gaps." },
+    { k: "ug", label: "Student — UG", n: 195, scores: [7.3, 7.8, 6.7, 5.5, 6.0, 7.3], note: "Strong prompting (7.8), but the weakest verification of any group (D4 5.5) and low disclosure consistency (D5 6.0)." },
+    { k: "pg", label: "Student — PG", n: 65, scores: [7.6, 7.5, 7.0, 6.1, 6.2, 7.4], note: "Solid foundations; verifying AI-generated literature tables (D4 6.1) and handling unpublished data (D5 6.2) are the gaps." },
     { k: "faculty", label: "Faculty", n: 72, scores: [7.1, 7.0, 6.4, 6.9, 7.1, 6.6], note: "Stronger discernment (6.9); delegation in assessment design (D3 6.4) and reflection on deskilling (D6 6.6) need support." },
-    { k: "research", label: "Research", n: 30, scores: [7.9, 7.6, 7.3, 6.4, 6.1, 7.4], note: "Strong technical foundations (7.9); IP and PDPA handling of unpublished datasets (D5 6.1) is the top need." },
-    { k: "admin", label: "Admin", n: 58, scores: [6.5, 7.0, 6.6, 6.0, 5.8, 6.5], note: "Key needs: protecting personal data under PDPA (D5 5.8), understanding tool limits (D1 6.5) and checking AI summaries (D4 6.0)." },
-    { k: "asd", label: "ASD PG", n: 7, scores: null, note: "" }
+    { k: "research", label: "Research staff", n: 30, scores: [7.9, 7.6, 7.3, 6.4, 6.1, 7.4], note: "Strong technical foundations (7.9); IP and PDPA handling of unpublished datasets (D5 6.1) is the top need." },
+    { k: "admin", label: "Admin staff", n: 58, scores: [6.5, 7.0, 6.6, 6.0, 5.8, 6.5], note: "Key needs: protecting personal data under PDPA (D5 5.8), understanding tool limits (D1 6.5) and checking AI summaries (D4 6.0)." },
+    { k: "asd", label: "Small group example", n: 7, scores: null, note: "" }
   ];
   var activeCohort = "all";
   function renderGaps() {
@@ -1791,13 +2877,14 @@
     });
     var c = COHORTS.filter(function (x) { return x.k === activeCohort; })[0];
     var area = document.getElementById("cohortArea");
+    var you = "";
     if (c.n < 10) {
-      area.innerHTML = '<div class="suppressed reveal"><div class="eyebrow" style="color:var(--amber)">PDPA privacy safeguard · cohort hidden</div>' +
-        '<h3>Results for ' + c.label + ' (n = ' + c.n + ') are protected</h3>' +
-        '<p>Groups with fewer than 10 participants are never shown, so no individual can be identified. Choose a broader group, such as PG · 65 or All SUTD · 420.</p></div>';
+      area.innerHTML = '<div class="suppressed reveal"><div class="eyebrow" style="color:var(--amber)">Anonymity safeguard · n &lt; 10 · cohort hidden</div>' +
+        '<h3>Results for this small group (n = ' + c.n + ') are protected</h3>' +
+        '<p>Any SUTD group with fewer than 10 participants is never shown, so no individual can be identified. This filter demonstrates that rule. Choose one of the 5 SUTD groups or All SUTD · 420.</p></div>' + youCompare();
       return;
     }
-    area.innerHTML = '<div class="gaps-chart reveal">' + DIMS.map(function (d, i) {
+    area.innerHTML = '<div class="gaps-chart reveal">' + DIM_META.map(function (d, i) {
       var v = c.scores[i], low = v < 7.0;
       return '<div class="bar-row"><div class="name"><span class="id">' + d.id + '</span>' + d.name + '</div>' +
         '<div class="track"><div class="fill' + (low ? " low" : "") + '" style="width:' + (v * 10) + '%"></div><div class="target" style="left:70%"></div></div>' +
@@ -1806,7 +2893,17 @@
     }).join("") +
     '<div class="scale"><span></span><div class="ticks"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div><span></span><span></span></div>' +
     '<div class="legend"><span><i class="lg-forest"></i>On track (≥ 7.0)</span><span><i class="lg-amber"></i>Amber = below target</span><span><i class="lg-target"></i>7.0 target</span></div>' +
-    '<p class="cohort-note">' + (c.k === "all" ? "All SUTD" : "SUTD · " + c.label) + ' · ' + c.n + ' participants. ' + c.note + '</p></div>';
+    '<p class="cohort-note">' + (c.k === "all" ? "All SUTD" : "SUTD · " + c.label) + ' · ' + c.n + ' participants · simulated pilot baseline. ' + c.note + '</p></div>' + youCompare();
+  }
+  function youCompare() {
+    var c = S.completed;
+    if (!c || IDENTITY[c.track].aff !== "SUTD") return "";
+    var co = COHORTS.filter(function (x) { return x.k === c.track; })[0];
+    var weak = DIM_META.map(function (d, i) { return { d: d, v: co.scores[i] }; }).sort(function (a, b) { return a.v - b.v; }).slice(0, 2);
+    var mine = DIM_META.map(function (d) { return { d: d, v: c.dimensions[d.id] }; }).sort(function (a, b) { return a.v - b.v; })[0];
+    return '<div class="you-compare" id="youCompare"><div class="eyebrow"><span class="plus">+</span>Your private result · only visible to you</div>' +
+      '<p>You completed the assessment as <strong>' + esc(IDENTITY[c.track].group) + '</strong> with ' + c.measuredScore + ' / 100. Your lowest dimension is ' + mine.d.id + ' ' + mine.d.name + ' (' + mine.v.toFixed(1) + '). ' +
+      'Your group’s simulated focus areas are ' + weak.map(function (w) { return w.d.id + ' ' + w.d.name + ' (' + w.v.toFixed(1) + ')'; }).join(" and ") + '. No individual results are shown on this dashboard.</p></div>';
   }
   document.getElementById("workshopsBtn").addEventListener("click", function () {
     var p = document.getElementById("workshopsPanel");
@@ -1816,9 +2913,9 @@
     this.innerHTML = open ? 'Hide recommended workshops <span aria-hidden="true">↑</span>' : 'See recommended workshops <span aria-hidden="true">→</span>';
   });
 
-  /* ===================== 7. TOP 20 ===================== */
+  /* ===================== 10. TOP 20 ===================== */
   var BOARDS = {
-    sutd: { aff: "SUTD", standing: 'Your score is private: <strong>74 / 100</strong> · Rank #68 of 420', rows: [
+    sutd: { aff: "SUTD", n: 420, rows: [
       [1, "lattice-01", "Student · PG", 93], [2, "somapah-lab", "Research staff", 91], [3, "canopy-grid", "Faculty", 90],
       [4, "fablab-kai", "Student · UG", 89], [5, "changi-node", "Research staff", 88], [6, "dive-pilot7", "Student · UG", 88],
       [7, "arch-datum", "Student · PG", 87], [8, "civic-mesh", "Faculty", 86], [9, "lib-curator", "Admin staff", 86],
@@ -1826,7 +2923,7 @@
       [13, "spark-ed", "Admin staff", 84], [14, "vector-east", "Student · UG", 83], [15, "moss-plaza", "Student · PG", 83],
       [16, "frame-09", "Faculty", 82], [17, "prompt-craft", "Student · UG", 82], [18, "open-atrium", "Admin staff", 81],
       [19, "timber-span", "Research staff", 81], [20, "signal-20", "Student · UG", 80] ] },
-    general: { aff: "General", standing: 'Your score is private: <strong>74 / 100</strong> · Rank #112 of 580', rows: [
+    general: { aff: "General", n: 580, rows: [
       [1, "north-quay", "External", 94], [2, "paper-kite", "External", 92], [3, "orbit-lane", "External", 91],
       [4, "teal-fern", "External", 90], [5, "copper-line", "External", 89], [6, "river-stone", "External", 88],
       [7, "maple-loop", "External", 87], [8, "quiet-byte", "External", 86], [9, "harbour-7", "External", 86],
@@ -1836,36 +2933,95 @@
       [19, "glass-tide", "External", 80], [20, "cedar-note", "External", 80] ] }
   };
   var board = "sutd";
-  var optIn = { sutd: false, general: false }, showMore = { sutd: false, general: false };
+  var showMore = { sutd: false, general: false };
+  function myBoard() { return S.completed ? (IDENTITY[S.completed.track].aff === "SUTD" ? "sutd" : "general") : null; }
+  function standingRank(b, score) {
+    // Simulated cohort distribution anchored on the baseline Top 20 and a median near 70.
+    var B = BOARDS[b], n = B.n, top = B.rows.map(function (r) { return r[3]; });
+    if (score > top[0]) return 1;
+    for (var i = 0; i < top.length; i++) if (score >= top[i]) return i + 1;
+    var frac = Math.max(0, Math.min(1, (80 - score) / 45));
+    return Math.min(n, 21 + Math.round(frac * (n - 21)));
+  }
+  function boardRows(b) {
+    var rows = BOARDS[b].rows.map(function (r) { return { name: r[1], grp: r[2], score: r[3], you: false }; });
+    if (S.completed && S.optIn && myBoard() === b && S.nickname.trim()) {
+      rows.push({ name: S.nickname.trim(), grp: b === "sutd" ? IDENTITY[S.completed.track].group.replace(" — ", " · ") : "External", score: S.completed.measuredScore, you: true });
+    }
+    rows.sort(function (a, c) { return c.score - a.score || (a.you ? 1 : 0) - (c.you ? 1 : 0); });
+    rows = rows.slice(0, 20);
+    rows.forEach(function (r, i) { r.rank = i + 1; });
+    return rows;
+  }
   function renderTop20() {
     var B = BOARDS[board];
-    var rows = showMore[board] ? B.rows : B.rows.slice(0, 10);
     var gen = board === "general";
+    var all = boardRows(board);
+    var rows = showMore[board] ? all : all.slice(0, 10);
     document.querySelectorAll("#boardTabs button").forEach(function (b) { b.classList.toggle("active", b.dataset.board === board); });
-    document.getElementById("standingText").innerHTML = B.standing;
+    var st = document.getElementById("standingText");
+    var sw = document.getElementById("optInSwitch");
+    if (S.completed) {
+      var mb = myBoard();
+      var rank = standingRank(mb, S.completed.measuredScore);
+      var inTop = S.optIn && myBoard() === board && all.some(function (r) { return r.you; });
+      st.innerHTML = 'Your score is private: <strong>' + S.completed.measuredScore + ' / 100</strong> · ' + S.completed.band + ' · Rank #' + rank + ' of ' + BOARDS[mb].n + ' (' + (mb === "sutd" ? "SUTD" : "General") + ', simulated baseline)' +
+        (S.optIn && S.nickname.trim() ? (inTop ? ' · shown as <strong>' + esc(S.nickname.trim()) + '</strong>' : (myBoard() === board ? ' · opted in, outside the Top 20' : ' · listed on the ' + (mb === "sutd" ? "SUTD" : "General") + ' board')) : '');
+      sw.disabled = false;
+    } else {
+      st.innerHTML = '<span class="priv">Complete the assessment to see your private score and standing. The Top 20 is opt-in and off by default.</span>';
+    }
     document.getElementById("top20Table").innerHTML =
       '<thead><tr><th>Rank</th><th>Nickname</th><th class="aff">Affiliation</th><th class="grp">Group</th><th class="r">Score</th></tr></thead><tbody>' +
       rows.map(function (r) {
-        return '<tr class="' + (r[0] <= 3 ? "top3 " : "") + (r[0] > 10 ? "more" : "") + '"><td class="rk">#' + (r[0] < 10 ? "0" : "") + r[0] + '</td>' +
-          '<td class="al">' + r[1] + '</td><td class="aff"><span class="badge ' + (gen ? "b-gen" : "b-sutd") + '">' + B.aff + '</span></td>' +
-          '<td class="grp">' + r[2] + '</td><td class="r sc">' + r[3] + '</td></tr>';
+        return '<tr class="' + (r.rank <= 3 ? "top3 " : "") + (r.rank > 10 ? "more " : "") + (r.you ? "you" : "") + '"><td class="rk">#' + pad2(r.rank) + '</td>' +
+          '<td class="al">' + esc(r.name) + '</td><td class="aff"><span class="badge ' + (gen ? "b-gen" : "b-sutd") + '">' + B.aff + '</span></td>' +
+          '<td class="grp">' + esc(r.grp) + '</td><td class="r sc">' + r.score + '</td></tr>';
       }).join("") + '</tbody>';
-    var sw = document.getElementById("optInSwitch");
-    sw.setAttribute("aria-checked", String(optIn[board]));
-    document.getElementById("optInLabel").textContent = optIn[board] ? "Opted in (nickname only)" : "Opt in to appear (off)";
-    document.getElementById("aliasBox").hidden = !optIn[board];
-    var mb = document.getElementById("showMoreBtn");
-    mb.textContent = showMore[board] ? "Show only #1–#10 ↑" : "Show #11–#20 →";
-    mb.setAttribute("aria-expanded", String(showMore[board]));
+    var on = !!(S.completed && S.optIn);
+    sw.setAttribute("aria-checked", String(on));
+    document.getElementById("optInLabel").textContent = !S.completed ? "Appear on Top 20 (complete the assessment first)" : on ? "Appearing on Top 20 (nickname only) · switch off to opt out" : "Appear on Top 20 (off)";
+    var box = document.getElementById("aliasBox");
+    box.hidden = !on;
+    var inp = document.getElementById("aliasInput");
+    if (document.activeElement !== inp) inp.value = S.nickname || "";
+    var note = "Baseline rows are simulated pilot data until real database storage is connected. Your own result is stored only in this browser.";
+    if (S.completed && S.optIn && S.nickname.trim() && myBoard() === board && !all.some(function (r) { return r.you; })) {
+      note = "You opted in as " + S.nickname.trim() + " with " + S.completed.measuredScore + " / 100, which is outside the current Top 20, so your row is not listed. Your standing is shown above. " + note;
+    }
+    document.getElementById("lbNote").textContent = note;
+    var mb2 = document.getElementById("showMoreBtn");
+    mb2.textContent = showMore[board] ? "Show only #1–#10 ↑" : "Show #11–#20 →";
+    mb2.setAttribute("aria-expanded", String(showMore[board]));
   }
   document.querySelectorAll("#boardTabs button").forEach(function (b) {
     b.addEventListener("click", function () { board = b.dataset.board; renderTop20(); });
   });
-  document.getElementById("optInSwitch").addEventListener("click", function () { optIn[board] = !optIn[board]; renderTop20(); });
+  document.getElementById("optInSwitch").addEventListener("click", function () {
+    if (!S.completed) { document.getElementById("aliasNote").textContent = ""; switchView("try"); return; }
+    if (S.optIn) { S.optIn = false; }
+    else {
+      S.optIn = true;
+      board = myBoard();
+      if (!S.nickname) S.nickname = "";
+    }
+    saveSession(); renderTop20();
+    if (S.optIn && !S.nickname) document.getElementById("aliasInput").focus();
+  });
+  document.getElementById("aliasInput").addEventListener("input", function () {
+    var pos = this.selectionStart;
+    S.nickname = this.value.replace(/[<>]/g, "").slice(0, 24);
+    saveSession();
+    renderTop20();
+    var inp = document.getElementById("aliasInput");
+    inp.value = S.nickname;
+    inp.focus();
+    try { inp.setSelectionRange(pos, pos); } catch (e) {}
+  });
   document.getElementById("showMoreBtn").addEventListener("click", function () { showMore[board] = !showMore[board]; renderTop20(); });
 
 
-  /* ===================== 8. EMBEDDED SUTD CAMPUS CENTRE ASCII HERO ENGINE (FOREST, 9.2s LOOP) ===================== */
+  /* ===================== 11. EMBEDDED SUTD CAMPUS CENTRE ASCII HERO ENGINE (FOREST, 9.2s LOOP) ===================== */
   function getPal(theme) {
     return theme === "dark" ? {
       bg: "#0B1210",
@@ -2724,14 +3880,14 @@
   window.addEventListener("resize", window.__resizeHero);
 
 
-  /* ===================== 9. BOOT ===================== */
+  /* ===================== 12. BOOT ===================== */
   applyThemeUI(THEME);
   renderRole("ug");
   renderSources();
   renderStudio(false);
-  renderReportBars();
-  renderAccordion();
+  renderReport();
   showChapter(1, false);
+  bindSampleLinks();
   renderGaps();
   renderTop20();
   updateSteps();
